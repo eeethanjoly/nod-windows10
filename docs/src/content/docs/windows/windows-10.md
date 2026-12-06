@@ -11,7 +11,7 @@ The local assistant still needs WSL 2, hardware virtualization and enough free s
 
 ## Prepare the build
 
-Use the [Windows build requirements](/deploy/desktop-app/#build-the-app): Node.js 24.21.0 or newer, pnpm 10.34.5, Go 1.26.8, NSIS, Visual Studio C++ tools and a Linux x64 Docker builder. The builder prepares the matching runtime archive; the Windows machine packages the application. Keep the archive from the same source revision next to the installer.
+Use the [Windows build requirements](https://nod.n8n.io/docs/deploy/desktop-app/#build-the-app): Node.js 24.21.0 or newer, pnpm 10.34.5, Go 1.26.8, NSIS, Visual Studio C++ tools and a Linux x64 Docker builder. The builder prepares the matching runtime archive; the Windows machine packages the application. Keep the archive from the same source revision next to the installer.
 
 On the Linux builder, run:
 

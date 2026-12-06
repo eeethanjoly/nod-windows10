@@ -1,0 +1,737 @@
+{
+  "version": "nod-v0.10.9",
+  "commit": "3f8fcd767b60b8e60f6247f053eb1b2dbf6b85fd",
+  "sources": [
+    {
+      "id": "S001",
+      "label": "release Nod 0.10.9",
+      "url": "https://github.com/n8n-io/nod/releases/tag/nod-v0.10.9",
+      "version": null,
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S002",
+      "label": "README",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/README.md",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "README.md",
+      "sha256": "4d2b87727f4a8e53ec1e02b2f796dfc43f42620dc53694f1bab289cdccaa37e5",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S003",
+      "label": "architecture",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/how-it-works/architecture.mdx",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/how-it-works/architecture.mdx",
+      "sha256": "d13490bf89a61e4415d1d9153fb22411117d612c4a4d5bd2187e742cad14f5c2",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S004",
+      "label": "sessions de tâches",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/how-it-works/task-sessions.md",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/how-it-works/task-sessions.md",
+      "sha256": "f5d9db86a11aa94a79485b25c31feeda47b840226b6d9b2f0f66e71867413f10",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S005",
+      "label": "composition du serveur",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/composition.ts",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "src/server/composition.ts",
+      "sha256": "0bb0fbb130ea14d6bfc001e0404c4c4c4e9b6dd3f8905ddcf3eee80b95e48a8b",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S006",
+      "label": "tours de travail",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/thread.ts",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "src/server/thread.ts",
+      "sha256": "3f261f32bff023546ef17996ac576b252d2400069a6868228f68ddfbf2037ccf",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S007",
+      "label": "Chat et voix de Nod 0.10.9",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/use/chat.md",
+      "sha256": "aa488bceda3d7949a013236a0083390880e7af37737b8e2a71e415ed872dfa13",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S008",
+      "label": "enregistrement",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/web/hooks/use-voice-recorder.ts",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "src/web/hooks/use-voice-recorder.ts",
+      "sha256": "1cfa221e56dbd0e6b77d93f04e10ee0431aa4a7bacfbd954ab90c2d33b970547",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S009",
+      "label": "services vocaux",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/speech.ts",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "src/server/speech.ts",
+      "sha256": "a2a3f3e2634f79bcd3b0fc46938e4d82f5d61e54823d25fd5a717dd7c78be376",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S010",
+      "label": "tâches",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/tasks.md",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/use/tasks.md",
+      "sha256": "68b9f15ea598c808818e2a967963d70423cf59fd942cf85af2cf6a965c829b0a",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S011",
+      "label": "planifications",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/schedules.md",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/use/schedules.md",
+      "sha256": "504c791094b6888d960aa9a3dfa3c0535fc05844a2b3a71cfd7efb3a2de6315a",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S012",
+      "label": "nudges",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/nudges.md",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/use/nudges.md",
+      "sha256": "b2ed5b2b7d0f8f0360febd57c9d9a170b8f1b116646db0d9ce05bb60ad87cf89",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S013",
+      "label": "moteur proactif",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/how-it-works/proactivity.md",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/how-it-works/proactivity.md",
+      "sha256": "4bd97b0ff77752a40be271952d8681f822902b37f634f86a04a95a445ecb1c9f",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S014",
+      "label": "Workspace et Artifacts",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/workspace.md",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/use/workspace.md",
+      "sha256": "a3a71302dbe2107d97c95d932d3fe8232a74ae939b467a67baad5e76e7481d36",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S015",
+      "label": "service des fichiers publiés",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/artifacts.ts",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "src/server/artifacts.ts",
+      "sha256": "606885f8eb2339b60c8041c671fc4b4abb188014ad4e63b12dce4f70930325d3",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S016",
+      "label": "frontières du sandbox",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/how-it-works/sandbox-and-browser.md",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/how-it-works/sandbox-and-browser.md",
+      "sha256": "f71b6e6404dfb4284f4145cf6c215bd04ff372a3f63571634cb9b1d31a6a483a",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S017",
+      "label": "navigateur",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/browser.mdx",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/use/browser.mdx",
+      "sha256": "6469084b88b3bd846c78baa81dc53b66bc4c7fcd4e458afd50f5a32352ea598d",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S018",
+      "label": "Vault",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/vault.mdx",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/trust/vault.mdx",
+      "sha256": "c0cecd1bc64b0cfbe56eb38d57503fc06dee7497cb60daa5ed997ab5190e9693",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S019",
+      "label": "paiements",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/payments.mdx",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/trust/payments.mdx",
+      "sha256": "38e2c4df2f0333c436df00f59158b7f28f68488879df50c12b103ef2365c823f",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S020",
+      "label": "Apps",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/apps.mdx",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/connect/apps.mdx",
+      "sha256": "b61a6e3b45c61c4ca68bf016d0749810643897aa9a1d1f2352d2fce0da827faa",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S021",
+      "label": "MCP, API et CLI",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/mcp-api-cli.md",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/connect/mcp-api-cli.md",
+      "sha256": "46d33876e6551bfb689f8695bb7d169f27739a05cf9903aa816ef0eecdbd8f9a",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S022",
+      "label": "n8n",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/n8n.md",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/use/n8n.md",
+      "sha256": "1b16c3383e242f215f87a89f96303fb356ecc77eb1b6ecd05e9173a78a0087ad",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S023",
+      "label": "messageries",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/channels.mdx",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/use/channels.mdx",
+      "sha256": "3b70d0bc6baf00892a3d444e5320c6df5c59ab81dbee2ed6b1cc2dbf0f9aee2c",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S024",
+      "label": "définitions d'apps",
+      "url": "https://github.com/n8n-io/nod/tree/nod-v0.10.9/src/apps",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S025",
+      "label": "modèles",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/models.mdx",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/connect/models.mdx",
+      "sha256": "0dfb67e57d8648180699415bb30238407ce56b474840e79932805efd1275f36c",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S026",
+      "label": "modèles locaux",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/local-models.mdx",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/connect/local-models.mdx",
+      "sha256": "e8ff6d6ad75213234bc16938024f8b846125fa9575e0d636e0eeac03fbd00189",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S027",
+      "label": "dépenses et limites",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/spending.md",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/use/spending.md",
+      "sha256": "5e312bbc5aa767e9b7e9e969aff96725993f2d32343cbd78c6271c5d44b6b485",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S028",
+      "label": "registre de coûts",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/ledger.ts",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "src/server/ledger.ts",
+      "sha256": "a807281a8625f09a31d7a6fe4e2ee301e70d15dc9ec44a8b77a825de1d54dfe2",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S029",
+      "label": "mémoire dans l'interface",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/memory.md",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/use/memory.md",
+      "sha256": "9381b21b98e187b67b127608de544d8a29f7ac387f338dfabe4162490e183ae3",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S030",
+      "label": "fonctionnement de la mémoire",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/how-it-works/memory.md",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/how-it-works/memory.md",
+      "sha256": "e0c0b5823149058d8f7aeccab6e7c400a087bc1cddd3670f5835033f63774876",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S031",
+      "label": "apprentissage",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/memory-learning.ts",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "src/server/memory-learning.ts",
+      "sha256": "a09a24da0e8338a1827ca2fa83bf2664ddc1dd8829b33157cc1712d23b6c9992",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S032",
+      "label": "skills",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/how-it-works/skills.md",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/how-it-works/skills.md",
+      "sha256": "7a7b8bec22f6043f9f5bf4c96def681c88aa1f8fbff87ad9626c9b8f9d1d59dd",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S033",
+      "label": "fichiers locaux",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/local-files.md",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/connect/local-files.md",
+      "sha256": "17b9c9cbbec3a98f062b947a6e66ae79d2bf248dcc6d2b90e96c77a0b14295a4",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S034",
+      "label": "computer use",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/computer-use.md",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/connect/computer-use.md",
+      "sha256": "70fdf494f3de9d638ab31607e35dcf4fe95baba5b6e9b0144fc173e6c77c9267",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S035",
+      "label": "contrôleur desktop",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/desktop/main/computer-helper.mjs",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "desktop/main/computer-helper.mjs",
+      "sha256": "e59ff4aa005e18ef59ccf4338339d65160f1edea2ac177f4b2a00b860e8f3756",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S036",
+      "label": "outils connectés",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/runtime/tools.ts",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "src/runtime/tools.ts",
+      "sha256": "db0da3e873e04144d5b39189843f5683aa7888e8ba6d485b7d2fc85d0dbe7fda",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S037",
+      "label": "trust.ts",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/trust.ts",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "src/server/trust.ts",
+      "sha256": "f80356eab7a472a3c1e13caa2fab454140c16ae2a429192b1cf2029e8a7d87b5",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S038",
+      "label": "trust-basis.ts",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/trust-basis.ts",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "src/server/trust-basis.ts",
+      "sha256": "2b382b2a5ec5c7a97f5ffc581ff6b78ece83ac4e23389a49f822b3076bf78332",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S039",
+      "label": "owner-instructions.ts",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/owner-instructions.ts",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "src/server/owner-instructions.ts",
+      "sha256": "ac7b06dff3c12d820b3a230a19de1c57a617a06f4b46072532e1da4105e246c8",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S040",
+      "label": "memory-curator.ts",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/providers/pi/memory-curator.ts",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "src/providers/pi/memory-curator.ts",
+      "sha256": "2fad4f88dddfd49c163f06e70ff9931fd5f2bcf0d7ee1a7d04ef8b5c16ad656a",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S041",
+      "label": "adaptateur de décision",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/providers/decisions.ts",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "src/providers/decisions.ts",
+      "sha256": "acf55913e98c00be4ef924d36048a42c2fc97a7a98ed18c2f685bdd84cc5a9ae",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S042",
+      "label": "trust-review.ts",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/trust-review.ts",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "src/server/trust-review.ts",
+      "sha256": "9123994ee0d2452716fe8febd8cb0baebbf395310d8232f4d205fbe2af2fa91e",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S043",
+      "label": "trust-dimensions.ts",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/trust-dimensions.ts",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "src/server/trust-dimensions.ts",
+      "sha256": "ec87d26bb318fd7d3ad4a472ecd26548e7b77bf01ed237ae4ad603b31d775d37",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S044",
+      "label": "trust-facts.ts",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/trust-facts.ts",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "src/server/trust-facts.ts",
+      "sha256": "9e44ddce4b5b7b00311ff44367b60fb8953ba4f1bb750907d309669c29e08888",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S045",
+      "label": "trust-jev.ts",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/trust-jev.ts",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "src/server/trust-jev.ts",
+      "sha256": "5c476ee1760a22d168eb6e24d49dcf0aaebf5379dec58a9ed6c77e1d5b61b8ba",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S046",
+      "label": "approvals.ts",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/approvals.ts",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "src/server/approvals.ts",
+      "sha256": "01af708070dd325b8d2533d11ea63b28b21c958963bdc0761cc02c7bc2bb64a3",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S047",
+      "label": "approval-targets.ts",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/approval-targets.ts",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "src/server/approval-targets.ts",
+      "sha256": "d847e731ebe10c5aac0d671da98dbcd021ef2489889f067fe894d4f7abf0622f",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S048",
+      "label": "runtime/untrusted.ts",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/runtime/untrusted.ts",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "src/runtime/untrusted.ts",
+      "sha256": "2f992c6178bf1199f2375ac4142c5937df27d0d95b75a71c2eea7b40bb7096ac",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S049",
+      "label": "shared/untrusted.ts",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/shared/untrusted.ts",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "src/shared/untrusted.ts",
+      "sha256": "64cdb61c6976714c1b15770ca43d111acb57705d28a769b1b8caf955e7e904bb",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S050",
+      "label": "modèle de sécurité et limites",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/security-model.md",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/trust/security-model.md",
+      "sha256": "f6119a9ecabc1ca57c74edda7f05df3d6fa8926326b411a2cbe62239f13e32ef",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S051",
+      "label": "contenu non fiable",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/untrusted-content.md",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/trust/untrusted-content.md",
+      "sha256": "5593525387372b75deee082c4b9ef160a4ac065182ccc0a327d8b2291faad663",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S052",
+      "label": "tests JEv",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/tests/trust-jev.test.ts",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "tests/trust-jev.test.ts",
+      "sha256": "8b994dba05af993b15328a7bfbbdaac707f09431bd62f02a78325723eb902e7e",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S053",
+      "label": "tests des approbations",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/tests/approvals.test.ts",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "tests/approvals.test.ts",
+      "sha256": "c1fce385b8352dffec7ec38a0312b6dacb03cd4f5fe22590087fbea69c282c15",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S054",
+      "label": "scénarios d’évaluation",
+      "url": "https://github.com/n8n-io/nod/tree/nod-v0.10.9/evals/src/scenarios",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S055",
+      "label": "confidentialité 0.10.9",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/privacy.md",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/trust/privacy.md",
+      "sha256": "988621ee1ad4827dc06a1c424b98d151f161edf3ab9a03b66588a036431df617",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S056",
+      "label": "guide de revue",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/security-review.mdx",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/trust/security-review.mdx",
+      "sha256": "77d9bbfc680473234f2ed15720813402a455fd79dc4f4e8fd87efe80e4fed9cd",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S057",
+      "label": "Composio ZDR",
+      "url": "https://docs.composio.dev/docs/security/zero-data-retention",
+      "version": null,
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S058",
+      "label": "installation desktop",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/get-started/install-desktop.mdx",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/get-started/install-desktop.mdx",
+      "sha256": "ca6109358a320590269dcf951460e0a29ceef7e73757e6caba90bc70fd5a54cd",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S059",
+      "label": "source",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/get-started/install-from-source.mdx",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/get-started/install-from-source.mdx",
+      "sha256": "f8bb24a1207a95533db2dcf59d6c1d6d0c045066048719b34281a53971c9cf0f",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S060",
+      "label": "sauvegarde et restauration",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/deploy/server-operations.md",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/deploy/server-operations.md",
+      "sha256": "d776b80b5372f5f450d8356a517b14a013d84f8477d1c2979e90005339bf8cbe",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S061",
+      "label": "opérations desktop",
+      "url": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/deploy/desktop-app.mdx",
+      "version": "nod-v0.10.9",
+      "accessed": "2026-12-06",
+      "repository_path": "docs/src/content/docs/deploy/desktop-app.mdx",
+      "sha256": "23fa3b801139c17f28a43592db8e1e0b30b69d5fd9ac04d6f270a807c733bea3",
+      "sha256_kind": "git_tag_content"
+    },
+    {
+      "id": "S062",
+      "label": "Nod Review, andrew.ooo",
+      "url": "https://andrew.ooo/posts/nod-review-n8n-open-source-personal-agent/",
+      "version": null,
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S063",
+      "label": "Nod by n8n Review, Matthias Frank",
+      "url": "https://matthiasfrank.de/en/nod-by-n8n-review/",
+      "version": null,
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S064",
+      "label": "viraj",
+      "url": "https://community.n8n.io/t/early-thoughts-after-using-nod/328512/1",
+      "version": null,
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S065",
+      "label": "Pyromorphous",
+      "url": "https://community.n8n.io/t/early-thoughts-after-using-nod/328512/3",
+      "version": null,
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S066",
+      "label": "Huzaifa Aamish",
+      "url": "https://community.n8n.io/t/early-thoughts-after-using-nod/328512/6",
+      "version": null,
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S067",
+      "label": "Daniel Sfita",
+      "url": "https://danielsfita.com/blog/posts/n8n-nod-first-look",
+      "version": null,
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S068",
+      "label": "17B11, Reddit",
+      "url": "https://www.reddit.com/r/n8n/comments/1xyfynq/discovering_nod/",
+      "version": null,
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S069",
+      "label": "Erik V, Product Hunt",
+      "url": "https://www.producthunt.com/products/n8n-io?launch=nod-by-n8n",
+      "version": null,
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S070",
+      "label": "#1778, reproduction datée",
+      "url": "https://github.com/n8n-io/nod/issues/1778",
+      "version": null,
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S071",
+      "label": "#1765",
+      "url": "https://github.com/n8n-io/nod/pull/1765",
+      "version": null,
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S072",
+      "label": "#1918",
+      "url": "https://github.com/n8n-io/nod/pull/1918",
+      "version": null,
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S073",
+      "label": "#1509",
+      "url": "https://github.com/n8n-io/nod/issues/1509",
+      "version": null,
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S074",
+      "label": "#1539",
+      "url": "https://github.com/n8n-io/nod/pull/1539",
+      "version": null,
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S075",
+      "label": "#1536",
+      "url": "https://github.com/n8n-io/nod/pull/1536",
+      "version": null,
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S076",
+      "label": "#1635",
+      "url": "https://github.com/n8n-io/nod/issues/1635",
+      "version": null,
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S077",
+      "label": "#1467",
+      "url": "https://github.com/n8n-io/nod/issues/1467",
+      "version": null,
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S078",
+      "label": "#1638",
+      "url": "https://github.com/n8n-io/nod/issues/1638",
+      "version": null,
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S079",
+      "label": "#1651",
+      "url": "https://github.com/n8n-io/nod/issues/1651",
+      "version": null,
+      "accessed": "2026-12-06"
+    },
+    {
+      "id": "S080",
+      "label": "#1604",
+      "url": "https://github.com/n8n-io/nod/issues/1604",
+      "version": null,
+      "accessed": "2026-12-06"
+    }
+  ]
+}

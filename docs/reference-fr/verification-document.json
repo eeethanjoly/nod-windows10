@@ -1,0 +1,24 @@
+{
+  "document_version": "nod-v0.10.9",
+  "reference_commit": "3f8fcd767b60b8e60f6247f053eb1b2dbf6b85fd",
+  "edition_date": "2026-12-06",
+  "chapters": 14,
+  "words_excluding_urls": 19392,
+  "documented_capabilities": 193,
+  "sources": 80,
+  "rendered_pages": 49,
+  "render_dpi": 144,
+  "layout_verification": "PASS, couverture de toutes les pages : inspection native de 11 pages finales modifiées et identité pixel des 38 autres avec les pages intégralement inspectées auparavant.",
+  "structure": {
+    "paragraphs": 651,
+    "tables": 6,
+    "internal_links": 15,
+    "bookmarks": 16,
+    "external_hyperlinks": 84,
+    "contains_private_host_paths": false,
+    "all_bookmarks_resolved": true,
+    "all_link_targets_http": true,
+    "tag_file_hashes_verified": 57
+  },
+  "scope_limit": "Vérification du document et de ses références ; ne constitue pas un test réel des modèles, comptes, runtime ou fonctions de Nod sur une installation particulière."
+}

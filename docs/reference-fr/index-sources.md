@@ -1,0 +1,84 @@
+# Index des sources
+
+Les liens GitHub correspondent au tag 0.10.9 ; les sources externes sont datées lorsqu'elles portent un avis. Les empreintes des fichiers consultés sont dans index-sources.json.
+
+- S001 : [release Nod 0.10.9](https://github.com/n8n-io/nod/releases/tag/nod-v0.10.9).
+- S002 : [README](https://github.com/n8n-io/nod/blob/nod-v0.10.9/README.md).
+- S003 : [architecture](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/how-it-works/architecture.mdx).
+- S004 : [sessions de tâches](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/how-it-works/task-sessions.md).
+- S005 : [composition du serveur](https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/composition.ts).
+- S006 : [tours de travail](https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/thread.ts).
+- S007 : [Chat et voix de Nod 0.10.9](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md).
+- S008 : [enregistrement](https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/web/hooks/use-voice-recorder.ts).
+- S009 : [services vocaux](https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/speech.ts).
+- S010 : [tâches](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/tasks.md).
+- S011 : [planifications](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/schedules.md).
+- S012 : [nudges](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/nudges.md).
+- S013 : [moteur proactif](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/how-it-works/proactivity.md).
+- S014 : [Workspace et Artifacts](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/workspace.md).
+- S015 : [service des fichiers publiés](https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/artifacts.ts).
+- S016 : [frontières du sandbox](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/how-it-works/sandbox-and-browser.md).
+- S017 : [navigateur](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/browser.mdx).
+- S018 : [Vault](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/vault.mdx).
+- S019 : [paiements](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/payments.mdx).
+- S020 : [Apps](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/apps.mdx).
+- S021 : [MCP, API et CLI](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/mcp-api-cli.md).
+- S022 : [n8n](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/n8n.md).
+- S023 : [messageries](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/channels.mdx).
+- S024 : [définitions d'apps](https://github.com/n8n-io/nod/tree/nod-v0.10.9/src/apps).
+- S025 : [modèles](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/models.mdx).
+- S026 : [modèles locaux](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/local-models.mdx).
+- S027 : [dépenses et limites](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/spending.md).
+- S028 : [registre de coûts](https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/ledger.ts).
+- S029 : [mémoire dans l'interface](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/memory.md).
+- S030 : [fonctionnement de la mémoire](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/how-it-works/memory.md).
+- S031 : [apprentissage](https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/memory-learning.ts).
+- S032 : [skills](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/how-it-works/skills.md).
+- S033 : [fichiers locaux](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/local-files.md).
+- S034 : [computer use](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/computer-use.md).
+- S035 : [contrôleur desktop](https://github.com/n8n-io/nod/blob/nod-v0.10.9/desktop/main/computer-helper.mjs).
+- S036 : [outils connectés](https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/runtime/tools.ts).
+- S037 : [trust.ts](https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/trust.ts).
+- S038 : [trust-basis.ts](https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/trust-basis.ts).
+- S039 : [owner-instructions.ts](https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/owner-instructions.ts).
+- S040 : [memory-curator.ts](https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/providers/pi/memory-curator.ts).
+- S041 : [adaptateur de décision](https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/providers/decisions.ts).
+- S042 : [trust-review.ts](https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/trust-review.ts).
+- S043 : [trust-dimensions.ts](https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/trust-dimensions.ts).
+- S044 : [trust-facts.ts](https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/trust-facts.ts).
+- S045 : [trust-jev.ts](https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/trust-jev.ts).
+- S046 : [approvals.ts](https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/approvals.ts).
+- S047 : [approval-targets.ts](https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/server/approval-targets.ts).
+- S048 : [runtime/untrusted.ts](https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/runtime/untrusted.ts).
+- S049 : [shared/untrusted.ts](https://github.com/n8n-io/nod/blob/nod-v0.10.9/src/shared/untrusted.ts).
+- S050 : [modèle de sécurité et limites](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/security-model.md).
+- S051 : [contenu non fiable](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/untrusted-content.md).
+- S052 : [tests JEv](https://github.com/n8n-io/nod/blob/nod-v0.10.9/tests/trust-jev.test.ts).
+- S053 : [tests des approbations](https://github.com/n8n-io/nod/blob/nod-v0.10.9/tests/approvals.test.ts).
+- S054 : [scénarios d’évaluation](https://github.com/n8n-io/nod/tree/nod-v0.10.9/evals/src/scenarios).
+- S055 : [confidentialité 0.10.9](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/privacy.md).
+- S056 : [guide de revue](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/security-review.mdx).
+- S057 : [Composio ZDR](https://docs.composio.dev/docs/security/zero-data-retention).
+- S058 : [installation desktop](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/get-started/install-desktop.mdx).
+- S059 : [source](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/get-started/install-from-source.mdx).
+- S060 : [sauvegarde et restauration](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/deploy/server-operations.md).
+- S061 : [opérations desktop](https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/deploy/desktop-app.mdx).
+- S062 : [Nod Review, andrew.ooo](https://andrew.ooo/posts/nod-review-n8n-open-source-personal-agent/).
+- S063 : [Nod by n8n Review, Matthias Frank](https://matthiasfrank.de/en/nod-by-n8n-review/).
+- S064 : [viraj](https://community.n8n.io/t/early-thoughts-after-using-nod/328512/1).
+- S065 : [Pyromorphous](https://community.n8n.io/t/early-thoughts-after-using-nod/328512/3).
+- S066 : [Huzaifa Aamish](https://community.n8n.io/t/early-thoughts-after-using-nod/328512/6).
+- S067 : [Daniel Sfita](https://danielsfita.com/blog/posts/n8n-nod-first-look).
+- S068 : [17B11, Reddit](https://www.reddit.com/r/n8n/comments/1xyfynq/discovering_nod/).
+- S069 : [Erik V, Product Hunt](https://www.producthunt.com/products/n8n-io?launch=nod-by-n8n).
+- S070 : [#1778, reproduction datée](https://github.com/n8n-io/nod/issues/1778).
+- S071 : [#1765](https://github.com/n8n-io/nod/pull/1765).
+- S072 : [#1918](https://github.com/n8n-io/nod/pull/1918).
+- S073 : [#1509](https://github.com/n8n-io/nod/issues/1509).
+- S074 : [#1539](https://github.com/n8n-io/nod/pull/1539).
+- S075 : [#1536](https://github.com/n8n-io/nod/pull/1536).
+- S076 : [#1635](https://github.com/n8n-io/nod/issues/1635).
+- S077 : [#1467](https://github.com/n8n-io/nod/issues/1467).
+- S078 : [#1638](https://github.com/n8n-io/nod/issues/1638).
+- S079 : [#1651](https://github.com/n8n-io/nod/issues/1651).
+- S080 : [#1604](https://github.com/n8n-io/nod/issues/1604).

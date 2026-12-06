@@ -1,0 +1,1936 @@
+{
+  "version": "nod-v0.10.9",
+  "commit": "3f8fcd767b60b8e60f6247f053eb1b2dbf6b85fd",
+  "features": [
+    {
+      "id": "F001",
+      "category": "Conversation",
+      "name": "Conversation commune",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat, bureau ou Web",
+      "prerequisite": "Connexion de modèle pour les réponses générées",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F002",
+      "category": "Conversation",
+      "name": "Texte et mise en forme",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat, bureau ou Web",
+      "prerequisite": "Connexion de modèle pour les réponses générées",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F003",
+      "category": "Conversation",
+      "name": "Pièces jointes et images",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat, bureau ou Web",
+      "prerequisite": "Connexion de modèle pour les réponses générées",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F004",
+      "category": "Conversation",
+      "name": "Brouillon persistant",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat, bureau ou Web",
+      "prerequisite": "Connexion de modèle pour les réponses générées",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F005",
+      "category": "Conversation",
+      "name": "Réponse à une sélection",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat, bureau ou Web",
+      "prerequisite": "Connexion de modèle pour les réponses générées",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F006",
+      "category": "Conversation",
+      "name": "Recherche historique",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat, bureau ou Web",
+      "prerequisite": "Connexion de modèle pour les réponses générées",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F007",
+      "category": "Conversation",
+      "name": "Messages pendant le travail",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat, bureau ou Web",
+      "prerequisite": "Connexion de modèle pour les réponses générées",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F008",
+      "category": "Conversation",
+      "name": "Ligne d’activité",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat, bureau ou Web",
+      "prerequisite": "Connexion de modèle pour les réponses générées",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F009",
+      "category": "Conversation",
+      "name": "Questions à choix",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat, bureau ou Web",
+      "prerequisite": "Connexion de modèle pour les réponses générées",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F010",
+      "category": "Conversation",
+      "name": "Réactions emoji",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat, bureau ou Web",
+      "prerequisite": "Connexion de modèle pour les réponses générées",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F011",
+      "category": "Conversation",
+      "name": "Notifications",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat, bureau ou Web",
+      "prerequisite": "Connexion de modèle pour les réponses générées",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F012",
+      "category": "Conversation",
+      "name": "Commande clear",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat, bureau ou Web",
+      "prerequisite": "Connexion de modèle pour les réponses générées",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F013",
+      "category": "Conversation",
+      "name": "Arrêt global",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat, bureau ou Web",
+      "prerequisite": "Connexion de modèle pour les réponses générées",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F014",
+      "category": "Conversation",
+      "name": "Signalement de bug",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat, bureau ou Web",
+      "prerequisite": "Connexion de modèle pour les réponses générées",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F015",
+      "category": "Voix",
+      "name": "Enregistrement avant envoi",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat et Voice & audio",
+      "prerequisite": "Micro autorisé, transcription disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F016",
+      "category": "Voix",
+      "name": "Choix du microphone",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat et Voice & audio",
+      "prerequisite": "Micro autorisé, transcription disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F017",
+      "category": "Voix",
+      "name": "Préécoute",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat et Voice & audio",
+      "prerequisite": "Micro autorisé, transcription disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F018",
+      "category": "Voix",
+      "name": "Transcription locale",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat et Voice & audio",
+      "prerequisite": "Micro autorisé, transcription disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F019",
+      "category": "Voix",
+      "name": "Transcription cloud",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat et Voice & audio",
+      "prerequisite": "Micro autorisé, transcription disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F020",
+      "category": "Voix",
+      "name": "Entrée audio native compatible",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat et Voice & audio",
+      "prerequisite": "Micro autorisé, transcription disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F021",
+      "category": "Voix",
+      "name": "Réponses parlées",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat et Voice & audio",
+      "prerequisite": "Micro autorisé, transcription disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F022",
+      "category": "Voix",
+      "name": "Voix locales",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat et Voice & audio",
+      "prerequisite": "Micro autorisé, transcription disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F023",
+      "category": "Voix",
+      "name": "Choix et échantillons de voix",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat et Voice & audio",
+      "prerequisite": "Micro autorisé, transcription disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F024",
+      "category": "Voix",
+      "name": "Lecteur et vitesse audio",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat et Voice & audio",
+      "prerequisite": "Micro autorisé, transcription disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/chat.md"
+    },
+    {
+      "id": "F025",
+      "category": "Tâches",
+      "name": "Création de tâche persistante",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat et Scheduled",
+      "prerequisite": "Mission et modèle disponibles",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/tasks.md"
+    },
+    {
+      "id": "F026",
+      "category": "Tâches",
+      "name": "Travaux parallèles",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat et Scheduled",
+      "prerequisite": "Mission et modèle disponibles",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/tasks.md"
+    },
+    {
+      "id": "F027",
+      "category": "Tâches",
+      "name": "Plan et état de tâche",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat et Scheduled",
+      "prerequisite": "Mission et modèle disponibles",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/tasks.md"
+    },
+    {
+      "id": "F028",
+      "category": "Tâches",
+      "name": "Attente et reprise",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat et Scheduled",
+      "prerequisite": "Mission et modèle disponibles",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/tasks.md"
+    },
+    {
+      "id": "F029",
+      "category": "Tâches",
+      "name": "Routage des corrections",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat et Scheduled",
+      "prerequisite": "Mission et modèle disponibles",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/tasks.md"
+    },
+    {
+      "id": "F030",
+      "category": "Tâches",
+      "name": "Modèle par tâche",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat et Scheduled",
+      "prerequisite": "Mission et modèle disponibles",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/tasks.md"
+    },
+    {
+      "id": "F031",
+      "category": "Tâches",
+      "name": "Renommage",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat et Scheduled",
+      "prerequisite": "Mission et modèle disponibles",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/tasks.md"
+    },
+    {
+      "id": "F032",
+      "category": "Tâches",
+      "name": "Arrêt individuel",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat et Scheduled",
+      "prerequisite": "Mission et modèle disponibles",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/tasks.md"
+    },
+    {
+      "id": "F033",
+      "category": "Tâches",
+      "name": "Refus d’une étape",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat et Scheduled",
+      "prerequisite": "Mission et modèle disponibles",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/tasks.md"
+    },
+    {
+      "id": "F034",
+      "category": "Tâches",
+      "name": "Activité détaillée",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat et Scheduled",
+      "prerequisite": "Mission et modèle disponibles",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/tasks.md"
+    },
+    {
+      "id": "F035",
+      "category": "Tâches",
+      "name": "Résultat documenté",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat et Scheduled",
+      "prerequisite": "Mission et modèle disponibles",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/tasks.md"
+    },
+    {
+      "id": "F036",
+      "category": "Tâches",
+      "name": "Transformation en planification",
+      "reference_version": "nod-v0.10.9",
+      "location": "Chat et Scheduled",
+      "prerequisite": "Mission et modèle disponibles",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/tasks.md"
+    },
+    {
+      "id": "F037",
+      "category": "Planifications",
+      "name": "Rappel unique",
+      "reference_version": "nod-v0.10.9",
+      "location": "Scheduled",
+      "prerequisite": "Hôte actif et fuseau configuré",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/schedules.md"
+    },
+    {
+      "id": "F038",
+      "category": "Planifications",
+      "name": "Travail récurrent",
+      "reference_version": "nod-v0.10.9",
+      "location": "Scheduled",
+      "prerequisite": "Hôte actif et fuseau configuré",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/schedules.md"
+    },
+    {
+      "id": "F039",
+      "category": "Planifications",
+      "name": "Pause et reprise",
+      "reference_version": "nod-v0.10.9",
+      "location": "Scheduled",
+      "prerequisite": "Hôte actif et fuseau configuré",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/schedules.md"
+    },
+    {
+      "id": "F040",
+      "category": "Planifications",
+      "name": "Modification d’instruction",
+      "reference_version": "nod-v0.10.9",
+      "location": "Scheduled",
+      "prerequisite": "Hôte actif et fuseau configuré",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/schedules.md"
+    },
+    {
+      "id": "F041",
+      "category": "Planifications",
+      "name": "Run now",
+      "reference_version": "nod-v0.10.9",
+      "location": "Scheduled",
+      "prerequisite": "Hôte actif et fuseau configuré",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/schedules.md"
+    },
+    {
+      "id": "F042",
+      "category": "Planifications",
+      "name": "Historique des exécutions",
+      "reference_version": "nod-v0.10.9",
+      "location": "Scheduled",
+      "prerequisite": "Hôte actif et fuseau configuré",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/schedules.md"
+    },
+    {
+      "id": "F043",
+      "category": "Planifications",
+      "name": "Modèle par planification",
+      "reference_version": "nod-v0.10.9",
+      "location": "Scheduled",
+      "prerequisite": "Hôte actif et fuseau configuré",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/schedules.md"
+    },
+    {
+      "id": "F044",
+      "category": "Planifications",
+      "name": "Avis de retard",
+      "reference_version": "nod-v0.10.9",
+      "location": "Scheduled",
+      "prerequisite": "Hôte actif et fuseau configuré",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/schedules.md"
+    },
+    {
+      "id": "F045",
+      "category": "Planifications",
+      "name": "Idées de planification",
+      "reference_version": "nod-v0.10.9",
+      "location": "Scheduled",
+      "prerequisite": "Hôte actif et fuseau configuré",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/schedules.md"
+    },
+    {
+      "id": "F046",
+      "category": "Proactivité",
+      "name": "Lecture de sources",
+      "reference_version": "nod-v0.10.9",
+      "location": "Notifications et Chat",
+      "prerequisite": "Automatic preparation activée",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/nudges.md"
+    },
+    {
+      "id": "F047",
+      "category": "Proactivité",
+      "name": "Préparation privée",
+      "reference_version": "nod-v0.10.9",
+      "location": "Notifications et Chat",
+      "prerequisite": "Automatic preparation activée",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/nudges.md"
+    },
+    {
+      "id": "F048",
+      "category": "Proactivité",
+      "name": "Nudges contextualisés",
+      "reference_version": "nod-v0.10.9",
+      "location": "Notifications et Chat",
+      "prerequisite": "Automatic preparation activée",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/nudges.md"
+    },
+    {
+      "id": "F049",
+      "category": "Proactivité",
+      "name": "Report d’un nudge",
+      "reference_version": "nod-v0.10.9",
+      "location": "Notifications et Chat",
+      "prerequisite": "Automatic preparation activée",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/nudges.md"
+    },
+    {
+      "id": "F050",
+      "category": "Proactivité",
+      "name": "Clôture et refus",
+      "reference_version": "nod-v0.10.9",
+      "location": "Notifications et Chat",
+      "prerequisite": "Automatic preparation activée",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/nudges.md"
+    },
+    {
+      "id": "F051",
+      "category": "Proactivité",
+      "name": "Retour d’utilité",
+      "reference_version": "nod-v0.10.9",
+      "location": "Notifications et Chat",
+      "prerequisite": "Automatic preparation activée",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/nudges.md"
+    },
+    {
+      "id": "F052",
+      "category": "Proactivité",
+      "name": "Budget de préparation",
+      "reference_version": "nod-v0.10.9",
+      "location": "Notifications et Chat",
+      "prerequisite": "Automatic preparation activée",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/nudges.md"
+    },
+    {
+      "id": "F053",
+      "category": "Workspace",
+      "name": "Commandes Linux",
+      "reference_version": "nod-v0.10.9",
+      "location": "Tâche et panneau de fichiers",
+      "prerequisite": "Runtime privé opérationnel",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/workspace.md"
+    },
+    {
+      "id": "F054",
+      "category": "Workspace",
+      "name": "Exécution Python",
+      "reference_version": "nod-v0.10.9",
+      "location": "Tâche et panneau de fichiers",
+      "prerequisite": "Runtime privé opérationnel",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/workspace.md"
+    },
+    {
+      "id": "F055",
+      "category": "Workspace",
+      "name": "Conversion Office",
+      "reference_version": "nod-v0.10.9",
+      "location": "Tâche et panneau de fichiers",
+      "prerequisite": "Runtime privé opérationnel",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/workspace.md"
+    },
+    {
+      "id": "F056",
+      "category": "Workspace",
+      "name": "Outils PDF",
+      "reference_version": "nod-v0.10.9",
+      "location": "Tâche et panneau de fichiers",
+      "prerequisite": "Runtime privé opérationnel",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/workspace.md"
+    },
+    {
+      "id": "F057",
+      "category": "Workspace",
+      "name": "Téléchargement vidéo",
+      "reference_version": "nod-v0.10.9",
+      "location": "Tâche et panneau de fichiers",
+      "prerequisite": "Runtime privé opérationnel",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/workspace.md"
+    },
+    {
+      "id": "F058",
+      "category": "Workspace",
+      "name": "Fichiers partagés entre tâches",
+      "reference_version": "nod-v0.10.9",
+      "location": "Tâche et panneau de fichiers",
+      "prerequisite": "Runtime privé opérationnel",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/workspace.md"
+    },
+    {
+      "id": "F059",
+      "category": "Workspace",
+      "name": "Historique de commandes",
+      "reference_version": "nod-v0.10.9",
+      "location": "Tâche et panneau de fichiers",
+      "prerequisite": "Runtime privé opérationnel",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/workspace.md"
+    },
+    {
+      "id": "F060",
+      "category": "Workspace",
+      "name": "Import de pièce jointe",
+      "reference_version": "nod-v0.10.9",
+      "location": "Tâche et panneau de fichiers",
+      "prerequisite": "Runtime privé opérationnel",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/workspace.md"
+    },
+    {
+      "id": "F061",
+      "category": "Workspace",
+      "name": "Publication de résultat",
+      "reference_version": "nod-v0.10.9",
+      "location": "Tâche et panneau de fichiers",
+      "prerequisite": "Runtime privé opérationnel",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/workspace.md"
+    },
+    {
+      "id": "F062",
+      "category": "Artifacts",
+      "name": "Bibliothèque de résultats",
+      "reference_version": "nod-v0.10.9",
+      "location": "Artifacts",
+      "prerequisite": "Fichier partagé depuis le workspace",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/workspace.md"
+    },
+    {
+      "id": "F063",
+      "category": "Artifacts",
+      "name": "Recherche par titre",
+      "reference_version": "nod-v0.10.9",
+      "location": "Artifacts",
+      "prerequisite": "Fichier partagé depuis le workspace",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/workspace.md"
+    },
+    {
+      "id": "F064",
+      "category": "Artifacts",
+      "name": "Tri",
+      "reference_version": "nod-v0.10.9",
+      "location": "Artifacts",
+      "prerequisite": "Fichier partagé depuis le workspace",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/workspace.md"
+    },
+    {
+      "id": "F065",
+      "category": "Artifacts",
+      "name": "Vue liste ou grille",
+      "reference_version": "nod-v0.10.9",
+      "location": "Artifacts",
+      "prerequisite": "Fichier partagé depuis le workspace",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/workspace.md"
+    },
+    {
+      "id": "F066",
+      "category": "Artifacts",
+      "name": "Filtres de type",
+      "reference_version": "nod-v0.10.9",
+      "location": "Artifacts",
+      "prerequisite": "Fichier partagé depuis le workspace",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/workspace.md"
+    },
+    {
+      "id": "F067",
+      "category": "Artifacts",
+      "name": "Versions antérieures",
+      "reference_version": "nod-v0.10.9",
+      "location": "Artifacts",
+      "prerequisite": "Fichier partagé depuis le workspace",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/workspace.md"
+    },
+    {
+      "id": "F068",
+      "category": "Artifacts",
+      "name": "Use in message",
+      "reference_version": "nod-v0.10.9",
+      "location": "Artifacts",
+      "prerequisite": "Fichier partagé depuis le workspace",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/workspace.md"
+    },
+    {
+      "id": "F069",
+      "category": "Artifacts",
+      "name": "Suppression de toutes versions",
+      "reference_version": "nod-v0.10.9",
+      "location": "Artifacts",
+      "prerequisite": "Fichier partagé depuis le workspace",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/workspace.md"
+    },
+    {
+      "id": "F070",
+      "category": "Artifacts",
+      "name": "Export PDF",
+      "reference_version": "nod-v0.10.9",
+      "location": "Artifacts",
+      "prerequisite": "Fichier partagé depuis le workspace",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/workspace.md"
+    },
+    {
+      "id": "F071",
+      "category": "Artifacts",
+      "name": "Export CSV",
+      "reference_version": "nod-v0.10.9",
+      "location": "Artifacts",
+      "prerequisite": "Fichier partagé depuis le workspace",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/workspace.md"
+    },
+    {
+      "id": "F072",
+      "category": "Artifacts",
+      "name": "Export Excel",
+      "reference_version": "nod-v0.10.9",
+      "location": "Artifacts",
+      "prerequisite": "Fichier partagé depuis le workspace",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/workspace.md"
+    },
+    {
+      "id": "F073",
+      "category": "Artifacts",
+      "name": "Pages HTML autonomes",
+      "reference_version": "nod-v0.10.9",
+      "location": "Artifacts",
+      "prerequisite": "Fichier partagé depuis le workspace",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/workspace.md"
+    },
+    {
+      "id": "F074",
+      "category": "Navigateur",
+      "name": "Navigation et lecture",
+      "reference_version": "nod-v0.10.9",
+      "location": "Navigateur de Nod",
+      "prerequisite": "Runtime navigateur opérationnel",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/browser.mdx"
+    },
+    {
+      "id": "F075",
+      "category": "Navigateur",
+      "name": "Clics et formulaires",
+      "reference_version": "nod-v0.10.9",
+      "location": "Navigateur de Nod",
+      "prerequisite": "Runtime navigateur opérationnel",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/browser.mdx"
+    },
+    {
+      "id": "F076",
+      "category": "Navigateur",
+      "name": "Captures de page",
+      "reference_version": "nod-v0.10.9",
+      "location": "Navigateur de Nod",
+      "prerequisite": "Runtime navigateur opérationnel",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/browser.mdx"
+    },
+    {
+      "id": "F077",
+      "category": "Navigateur",
+      "name": "JavaScript de page",
+      "reference_version": "nod-v0.10.9",
+      "location": "Navigateur de Nod",
+      "prerequisite": "Runtime navigateur opérationnel",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/browser.mdx"
+    },
+    {
+      "id": "F078",
+      "category": "Navigateur",
+      "name": "Téléchargements",
+      "reference_version": "nod-v0.10.9",
+      "location": "Navigateur de Nod",
+      "prerequisite": "Runtime navigateur opérationnel",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/browser.mdx"
+    },
+    {
+      "id": "F079",
+      "category": "Navigateur",
+      "name": "Téléversements",
+      "reference_version": "nod-v0.10.9",
+      "location": "Navigateur de Nod",
+      "prerequisite": "Runtime navigateur opérationnel",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/browser.mdx"
+    },
+    {
+      "id": "F080",
+      "category": "Navigateur",
+      "name": "Onglet par travail",
+      "reference_version": "nod-v0.10.9",
+      "location": "Navigateur de Nod",
+      "prerequisite": "Runtime navigateur opérationnel",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/browser.mdx"
+    },
+    {
+      "id": "F081",
+      "category": "Navigateur",
+      "name": "Reprise humaine",
+      "reference_version": "nod-v0.10.9",
+      "location": "Navigateur de Nod",
+      "prerequisite": "Runtime navigateur opérationnel",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/browser.mdx"
+    },
+    {
+      "id": "F082",
+      "category": "Navigateur",
+      "name": "Reconnexion de vue",
+      "reference_version": "nod-v0.10.9",
+      "location": "Navigateur de Nod",
+      "prerequisite": "Runtime navigateur opérationnel",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/browser.mdx"
+    },
+    {
+      "id": "F083",
+      "category": "Navigateur",
+      "name": "CAPTCHA limité",
+      "reference_version": "nod-v0.10.9",
+      "location": "Navigateur de Nod",
+      "prerequisite": "Runtime navigateur opérationnel",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/browser.mdx"
+    },
+    {
+      "id": "F084",
+      "category": "Navigateur",
+      "name": "Validation sur autre appareil",
+      "reference_version": "nod-v0.10.9",
+      "location": "Navigateur de Nod",
+      "prerequisite": "Runtime navigateur opérationnel",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/browser.mdx"
+    },
+    {
+      "id": "F085",
+      "category": "Navigateur",
+      "name": "Sessions persistantes",
+      "reference_version": "nod-v0.10.9",
+      "location": "Navigateur de Nod",
+      "prerequisite": "Runtime navigateur opérationnel",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/browser.mdx"
+    },
+    {
+      "id": "F086",
+      "category": "Vault",
+      "name": "Identifiants enregistrés",
+      "reference_version": "nod-v0.10.9",
+      "location": "Vault",
+      "prerequisite": "Clé et stockage privés disponibles",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/vault.mdx"
+    },
+    {
+      "id": "F087",
+      "category": "Vault",
+      "name": "Saisie privée de login",
+      "reference_version": "nod-v0.10.9",
+      "location": "Vault",
+      "prerequisite": "Clé et stockage privés disponibles",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/vault.mdx"
+    },
+    {
+      "id": "F088",
+      "category": "Vault",
+      "name": "Import de logins pris en charge",
+      "reference_version": "nod-v0.10.9",
+      "location": "Vault",
+      "prerequisite": "Clé et stockage privés disponibles",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/vault.mdx"
+    },
+    {
+      "id": "F089",
+      "category": "Vault",
+      "name": "Authentificateur pris en charge",
+      "reference_version": "nod-v0.10.9",
+      "location": "Vault",
+      "prerequisite": "Clé et stockage privés disponibles",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/vault.mdx"
+    },
+    {
+      "id": "F090",
+      "category": "Vault",
+      "name": "Métadonnées masquées",
+      "reference_version": "nod-v0.10.9",
+      "location": "Vault",
+      "prerequisite": "Clé et stockage privés disponibles",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/vault.mdx"
+    },
+    {
+      "id": "F091",
+      "category": "Vault",
+      "name": "Gestion des éléments",
+      "reference_version": "nod-v0.10.9",
+      "location": "Vault",
+      "prerequisite": "Clé et stockage privés disponibles",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/vault.mdx"
+    },
+    {
+      "id": "F092",
+      "category": "Paiement",
+      "name": "Ajout de carte",
+      "reference_version": "nod-v0.10.9",
+      "location": "Vault et Approve payment",
+      "prerequisite": "Carte valide et confirmation dédiée",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/payments.mdx"
+    },
+    {
+      "id": "F093",
+      "category": "Paiement",
+      "name": "Approbation d’un paiement",
+      "reference_version": "nod-v0.10.9",
+      "location": "Vault et Approve payment",
+      "prerequisite": "Carte valide et confirmation dédiée",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/payments.mdx"
+    },
+    {
+      "id": "F094",
+      "category": "Paiement",
+      "name": "CVV non conservé",
+      "reference_version": "nod-v0.10.9",
+      "location": "Vault et Approve payment",
+      "prerequisite": "Carte valide et confirmation dédiée",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/payments.mdx"
+    },
+    {
+      "id": "F095",
+      "category": "Paiement",
+      "name": "Liaison au montant",
+      "reference_version": "nod-v0.10.9",
+      "location": "Vault et Approve payment",
+      "prerequisite": "Carte valide et confirmation dédiée",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/payments.mdx"
+    },
+    {
+      "id": "F096",
+      "category": "Paiement",
+      "name": "Liaison aux origines de champs",
+      "reference_version": "nod-v0.10.9",
+      "location": "Vault et Approve payment",
+      "prerequisite": "Carte valide et confirmation dédiée",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/payments.mdx"
+    },
+    {
+      "id": "F097",
+      "category": "Paiement",
+      "name": "Résultat incertain conservé",
+      "reference_version": "nod-v0.10.9",
+      "location": "Vault et Approve payment",
+      "prerequisite": "Carte valide et confirmation dédiée",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/payments.mdx"
+    },
+    {
+      "id": "F098",
+      "category": "Connexions",
+      "name": "Catalogue Composio",
+      "reference_version": "nod-v0.10.9",
+      "location": "Apps",
+      "prerequisite": "Compte et droits du fournisseur",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/mcp-api-cli.md"
+    },
+    {
+      "id": "F099",
+      "category": "Connexions",
+      "name": "Comptes multiples",
+      "reference_version": "nod-v0.10.9",
+      "location": "Apps",
+      "prerequisite": "Compte et droits du fournisseur",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/mcp-api-cli.md"
+    },
+    {
+      "id": "F100",
+      "category": "Connexions",
+      "name": "OAuth privé",
+      "reference_version": "nod-v0.10.9",
+      "location": "Apps",
+      "prerequisite": "Compte et droits du fournisseur",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/mcp-api-cli.md"
+    },
+    {
+      "id": "F101",
+      "category": "Connexions",
+      "name": "Reconnexion",
+      "reference_version": "nod-v0.10.9",
+      "location": "Apps",
+      "prerequisite": "Compte et droits du fournisseur",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/mcp-api-cli.md"
+    },
+    {
+      "id": "F102",
+      "category": "Connexions",
+      "name": "Déconnexion",
+      "reference_version": "nod-v0.10.9",
+      "location": "Apps",
+      "prerequisite": "Compte et droits du fournisseur",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/mcp-api-cli.md"
+    },
+    {
+      "id": "F103",
+      "category": "Connexions",
+      "name": "MCP personnalisé",
+      "reference_version": "nod-v0.10.9",
+      "location": "Apps",
+      "prerequisite": "Compte et droits du fournisseur",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/mcp-api-cli.md"
+    },
+    {
+      "id": "F104",
+      "category": "Connexions",
+      "name": "Renommage MCP",
+      "reference_version": "nod-v0.10.9",
+      "location": "Apps",
+      "prerequisite": "Compte et droits du fournisseur",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/mcp-api-cli.md"
+    },
+    {
+      "id": "F105",
+      "category": "Connexions",
+      "name": "API HTTP",
+      "reference_version": "nod-v0.10.9",
+      "location": "Apps",
+      "prerequisite": "Compte et droits du fournisseur",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/mcp-api-cli.md"
+    },
+    {
+      "id": "F106",
+      "category": "Connexions",
+      "name": "CLI isolée",
+      "reference_version": "nod-v0.10.9",
+      "location": "Apps",
+      "prerequisite": "Compte et droits du fournisseur",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/mcp-api-cli.md"
+    },
+    {
+      "id": "F107",
+      "category": "Connexions",
+      "name": "Origine privée confirmée",
+      "reference_version": "nod-v0.10.9",
+      "location": "Apps",
+      "prerequisite": "Compte et droits du fournisseur",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/mcp-api-cli.md"
+    },
+    {
+      "id": "F108",
+      "category": "Connexions",
+      "name": "Fichiers d’actions",
+      "reference_version": "nod-v0.10.9",
+      "location": "Apps",
+      "prerequisite": "Compte et droits du fournisseur",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/mcp-api-cli.md"
+    },
+    {
+      "id": "F109",
+      "category": "n8n",
+      "name": "Connexion à n8n",
+      "reference_version": "nod-v0.10.9",
+      "location": "Apps et Chat",
+      "prerequisite": "MCP d’instance activé",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/n8n.md"
+    },
+    {
+      "id": "F110",
+      "category": "n8n",
+      "name": "Construction workflow",
+      "reference_version": "nod-v0.10.9",
+      "location": "Apps et Chat",
+      "prerequisite": "MCP d’instance activé",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/n8n.md"
+    },
+    {
+      "id": "F111",
+      "category": "n8n",
+      "name": "Modification workflow",
+      "reference_version": "nod-v0.10.9",
+      "location": "Apps et Chat",
+      "prerequisite": "MCP d’instance activé",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/n8n.md"
+    },
+    {
+      "id": "F112",
+      "category": "n8n",
+      "name": "Diagnostic d’exécution",
+      "reference_version": "nod-v0.10.9",
+      "location": "Apps et Chat",
+      "prerequisite": "MCP d’instance activé",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/n8n.md"
+    },
+    {
+      "id": "F113",
+      "category": "n8n",
+      "name": "Tests à échantillons",
+      "reference_version": "nod-v0.10.9",
+      "location": "Apps et Chat",
+      "prerequisite": "MCP d’instance activé",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/n8n.md"
+    },
+    {
+      "id": "F114",
+      "category": "n8n",
+      "name": "Brouillon par défaut",
+      "reference_version": "nod-v0.10.9",
+      "location": "Apps et Chat",
+      "prerequisite": "MCP d’instance activé",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/n8n.md"
+    },
+    {
+      "id": "F115",
+      "category": "n8n",
+      "name": "Publication demandée",
+      "reference_version": "nod-v0.10.9",
+      "location": "Apps et Chat",
+      "prerequisite": "MCP d’instance activé",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/n8n.md"
+    },
+    {
+      "id": "F116",
+      "category": "n8n",
+      "name": "Agent n8n",
+      "reference_version": "nod-v0.10.9",
+      "location": "Apps et Chat",
+      "prerequisite": "MCP d’instance activé",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/n8n.md"
+    },
+    {
+      "id": "F117",
+      "category": "n8n",
+      "name": "Aperçu du graphe",
+      "reference_version": "nod-v0.10.9",
+      "location": "Apps et Chat",
+      "prerequisite": "MCP d’instance activé",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/n8n.md"
+    },
+    {
+      "id": "F118",
+      "category": "Canaux",
+      "name": "Jumelage Telegram",
+      "reference_version": "nod-v0.10.9",
+      "location": "Channels",
+      "prerequisite": "Canal lié et hôte disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/channels.mdx"
+    },
+    {
+      "id": "F119",
+      "category": "Canaux",
+      "name": "Polling Telegram",
+      "reference_version": "nod-v0.10.9",
+      "location": "Channels",
+      "prerequisite": "Canal lié et hôte disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/channels.mdx"
+    },
+    {
+      "id": "F120",
+      "category": "Canaux",
+      "name": "Webhook Telegram",
+      "reference_version": "nod-v0.10.9",
+      "location": "Channels",
+      "prerequisite": "Canal lié et hôte disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/channels.mdx"
+    },
+    {
+      "id": "F121",
+      "category": "Canaux",
+      "name": "WhatsApp QR",
+      "reference_version": "nod-v0.10.9",
+      "location": "Channels",
+      "prerequisite": "Canal lié et hôte disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/channels.mdx"
+    },
+    {
+      "id": "F122",
+      "category": "Canaux",
+      "name": "WhatsApp Cloud API",
+      "reference_version": "nod-v0.10.9",
+      "location": "Channels",
+      "prerequisite": "Canal lié et hôte disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/channels.mdx"
+    },
+    {
+      "id": "F123",
+      "category": "Canaux",
+      "name": "Fichiers et voix adaptés",
+      "reference_version": "nod-v0.10.9",
+      "location": "Channels",
+      "prerequisite": "Canal lié et hôte disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/channels.mdx"
+    },
+    {
+      "id": "F124",
+      "category": "Canaux",
+      "name": "Commandes de tâches",
+      "reference_version": "nod-v0.10.9",
+      "location": "Channels",
+      "prerequisite": "Canal lié et hôte disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/channels.mdx"
+    },
+    {
+      "id": "F125",
+      "category": "Canaux",
+      "name": "Commande usage",
+      "reference_version": "nod-v0.10.9",
+      "location": "Channels",
+      "prerequisite": "Canal lié et hôte disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/channels.mdx"
+    },
+    {
+      "id": "F126",
+      "category": "Canaux",
+      "name": "Commande mémoire",
+      "reference_version": "nod-v0.10.9",
+      "location": "Channels",
+      "prerequisite": "Canal lié et hôte disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/channels.mdx"
+    },
+    {
+      "id": "F127",
+      "category": "Canaux",
+      "name": "Réactions",
+      "reference_version": "nod-v0.10.9",
+      "location": "Channels",
+      "prerequisite": "Canal lié et hôte disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/channels.mdx"
+    },
+    {
+      "id": "F128",
+      "category": "Canaux",
+      "name": "Reconnexion conservant le lien",
+      "reference_version": "nod-v0.10.9",
+      "location": "Channels",
+      "prerequisite": "Canal lié et hôte disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/channels.mdx"
+    },
+    {
+      "id": "F129",
+      "category": "Fichiers locaux",
+      "name": "Lister",
+      "reference_version": "nod-v0.10.9",
+      "location": "Privacy & data",
+      "prerequisite": "Application desktop et accès activé",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/local-files.md"
+    },
+    {
+      "id": "F130",
+      "category": "Fichiers locaux",
+      "name": "Lire du texte",
+      "reference_version": "nod-v0.10.9",
+      "location": "Privacy & data",
+      "prerequisite": "Application desktop et accès activé",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/local-files.md"
+    },
+    {
+      "id": "F131",
+      "category": "Fichiers locaux",
+      "name": "Importer dans Nod",
+      "reference_version": "nod-v0.10.9",
+      "location": "Privacy & data",
+      "prerequisite": "Application desktop et accès activé",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/local-files.md"
+    },
+    {
+      "id": "F132",
+      "category": "Fichiers locaux",
+      "name": "Créer un dossier",
+      "reference_version": "nod-v0.10.9",
+      "location": "Privacy & data",
+      "prerequisite": "Application desktop et accès activé",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/local-files.md"
+    },
+    {
+      "id": "F133",
+      "category": "Fichiers locaux",
+      "name": "Écrire du texte",
+      "reference_version": "nod-v0.10.9",
+      "location": "Privacy & data",
+      "prerequisite": "Application desktop et accès activé",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/local-files.md"
+    },
+    {
+      "id": "F134",
+      "category": "Fichiers locaux",
+      "name": "Modifier du texte",
+      "reference_version": "nod-v0.10.9",
+      "location": "Privacy & data",
+      "prerequisite": "Application desktop et accès activé",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/local-files.md"
+    },
+    {
+      "id": "F135",
+      "category": "Fichiers locaux",
+      "name": "Exporter depuis Nod",
+      "reference_version": "nod-v0.10.9",
+      "location": "Privacy & data",
+      "prerequisite": "Application desktop et accès activé",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/local-files.md"
+    },
+    {
+      "id": "F136",
+      "category": "Fichiers locaux",
+      "name": "Déplacer ou renommer",
+      "reference_version": "nod-v0.10.9",
+      "location": "Privacy & data",
+      "prerequisite": "Application desktop et accès activé",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/local-files.md"
+    },
+    {
+      "id": "F137",
+      "category": "Fichiers locaux",
+      "name": "Corbeille",
+      "reference_version": "nod-v0.10.9",
+      "location": "Privacy & data",
+      "prerequisite": "Application desktop et accès activé",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/local-files.md"
+    },
+    {
+      "id": "F138",
+      "category": "Fichiers locaux",
+      "name": "Dossiers interdits",
+      "reference_version": "nod-v0.10.9",
+      "location": "Privacy & data",
+      "prerequisite": "Application desktop et accès activé",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/local-files.md"
+    },
+    {
+      "id": "F139",
+      "category": "Applications natives",
+      "name": "Lister les apps",
+      "reference_version": "nod-v0.10.9",
+      "location": "Computer use",
+      "prerequisite": "Desktop et accessibilité disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/computer-use.md"
+    },
+    {
+      "id": "F140",
+      "category": "Applications natives",
+      "name": "Ouvrir une app",
+      "reference_version": "nod-v0.10.9",
+      "location": "Computer use",
+      "prerequisite": "Desktop et accessibilité disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/computer-use.md"
+    },
+    {
+      "id": "F141",
+      "category": "Applications natives",
+      "name": "Lire une fenêtre",
+      "reference_version": "nod-v0.10.9",
+      "location": "Computer use",
+      "prerequisite": "Desktop et accessibilité disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/computer-use.md"
+    },
+    {
+      "id": "F142",
+      "category": "Applications natives",
+      "name": "Capturer une fenêtre",
+      "reference_version": "nod-v0.10.9",
+      "location": "Computer use",
+      "prerequisite": "Desktop et accessibilité disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/computer-use.md"
+    },
+    {
+      "id": "F143",
+      "category": "Applications natives",
+      "name": "Presser ou choisir",
+      "reference_version": "nod-v0.10.9",
+      "location": "Computer use",
+      "prerequisite": "Desktop et accessibilité disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/computer-use.md"
+    },
+    {
+      "id": "F144",
+      "category": "Applications natives",
+      "name": "Saisir du texte",
+      "reference_version": "nod-v0.10.9",
+      "location": "Computer use",
+      "prerequisite": "Desktop et accessibilité disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/computer-use.md"
+    },
+    {
+      "id": "F145",
+      "category": "Applications natives",
+      "name": "Raccourci autorisé",
+      "reference_version": "nod-v0.10.9",
+      "location": "Computer use",
+      "prerequisite": "Desktop et accessibilité disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/computer-use.md"
+    },
+    {
+      "id": "F146",
+      "category": "Applications natives",
+      "name": "Indicateur d’activité",
+      "reference_version": "nod-v0.10.9",
+      "location": "Computer use",
+      "prerequisite": "Desktop et accessibilité disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/computer-use.md"
+    },
+    {
+      "id": "F147",
+      "category": "Applications natives",
+      "name": "Arrêt immédiat",
+      "reference_version": "nod-v0.10.9",
+      "location": "Computer use",
+      "prerequisite": "Desktop et accessibilité disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/computer-use.md"
+    },
+    {
+      "id": "F148",
+      "category": "Applications natives",
+      "name": "Apps interdites",
+      "reference_version": "nod-v0.10.9",
+      "location": "Computer use",
+      "prerequisite": "Desktop et accessibilité disponible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/computer-use.md"
+    },
+    {
+      "id": "F149",
+      "category": "Mémoire",
+      "name": "Notes durables",
+      "reference_version": "nod-v0.10.9",
+      "location": "Settings Memory",
+      "prerequisite": "Sauvegarde de mémoire activée pour apprendre",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/memory.md"
+    },
+    {
+      "id": "F150",
+      "category": "Mémoire",
+      "name": "Sources de notes",
+      "reference_version": "nod-v0.10.9",
+      "location": "Settings Memory",
+      "prerequisite": "Sauvegarde de mémoire activée pour apprendre",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/memory.md"
+    },
+    {
+      "id": "F151",
+      "category": "Mémoire",
+      "name": "Statuts de confiance",
+      "reference_version": "nod-v0.10.9",
+      "location": "Settings Memory",
+      "prerequisite": "Sauvegarde de mémoire activée pour apprendre",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/memory.md"
+    },
+    {
+      "id": "F152",
+      "category": "Mémoire",
+      "name": "Ajout manuel",
+      "reference_version": "nod-v0.10.9",
+      "location": "Settings Memory",
+      "prerequisite": "Sauvegarde de mémoire activée pour apprendre",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/memory.md"
+    },
+    {
+      "id": "F153",
+      "category": "Mémoire",
+      "name": "Édition",
+      "reference_version": "nod-v0.10.9",
+      "location": "Settings Memory",
+      "prerequisite": "Sauvegarde de mémoire activée pour apprendre",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/memory.md"
+    },
+    {
+      "id": "F154",
+      "category": "Mémoire",
+      "name": "Confirmation",
+      "reference_version": "nod-v0.10.9",
+      "location": "Settings Memory",
+      "prerequisite": "Sauvegarde de mémoire activée pour apprendre",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/memory.md"
+    },
+    {
+      "id": "F155",
+      "category": "Mémoire",
+      "name": "Date de fin",
+      "reference_version": "nod-v0.10.9",
+      "location": "Settings Memory",
+      "prerequisite": "Sauvegarde de mémoire activée pour apprendre",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/memory.md"
+    },
+    {
+      "id": "F156",
+      "category": "Mémoire",
+      "name": "Archivage",
+      "reference_version": "nod-v0.10.9",
+      "location": "Settings Memory",
+      "prerequisite": "Sauvegarde de mémoire activée pour apprendre",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/memory.md"
+    },
+    {
+      "id": "F157",
+      "category": "Mémoire",
+      "name": "Restauration",
+      "reference_version": "nod-v0.10.9",
+      "location": "Settings Memory",
+      "prerequisite": "Sauvegarde de mémoire activée pour apprendre",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/memory.md"
+    },
+    {
+      "id": "F158",
+      "category": "Mémoire",
+      "name": "Oubli",
+      "reference_version": "nod-v0.10.9",
+      "location": "Settings Memory",
+      "prerequisite": "Sauvegarde de mémoire activée pour apprendre",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/memory.md"
+    },
+    {
+      "id": "F159",
+      "category": "Mémoire",
+      "name": "Import",
+      "reference_version": "nod-v0.10.9",
+      "location": "Settings Memory",
+      "prerequisite": "Sauvegarde de mémoire activée pour apprendre",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/memory.md"
+    },
+    {
+      "id": "F160",
+      "category": "Mémoire",
+      "name": "Export",
+      "reference_version": "nod-v0.10.9",
+      "location": "Settings Memory",
+      "prerequisite": "Sauvegarde de mémoire activée pour apprendre",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/memory.md"
+    },
+    {
+      "id": "F161",
+      "category": "Mémoire",
+      "name": "Skills appris",
+      "reference_version": "nod-v0.10.9",
+      "location": "Settings Memory",
+      "prerequisite": "Sauvegarde de mémoire activée pour apprendre",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/memory.md"
+    },
+    {
+      "id": "F162",
+      "category": "Mémoire",
+      "name": "Style email",
+      "reference_version": "nod-v0.10.9",
+      "location": "Settings Memory",
+      "prerequisite": "Sauvegarde de mémoire activée pour apprendre",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/memory.md"
+    },
+    {
+      "id": "F163",
+      "category": "Modèles",
+      "name": "Connexions API",
+      "reference_version": "nod-v0.10.9",
+      "location": "Settings Models",
+      "prerequisite": "Accès fournisseur ou serveur local compatible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/models.mdx"
+    },
+    {
+      "id": "F164",
+      "category": "Modèles",
+      "name": "ChatGPT pris en charge",
+      "reference_version": "nod-v0.10.9",
+      "location": "Settings Models",
+      "prerequisite": "Accès fournisseur ou serveur local compatible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/models.mdx"
+    },
+    {
+      "id": "F165",
+      "category": "Modèles",
+      "name": "Endpoints compatibles",
+      "reference_version": "nod-v0.10.9",
+      "location": "Settings Models",
+      "prerequisite": "Accès fournisseur ou serveur local compatible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/models.mdx"
+    },
+    {
+      "id": "F166",
+      "category": "Modèles",
+      "name": "Modèles locaux",
+      "reference_version": "nod-v0.10.9",
+      "location": "Settings Models",
+      "prerequisite": "Accès fournisseur ou serveur local compatible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/models.mdx"
+    },
+    {
+      "id": "F167",
+      "category": "Modèles",
+      "name": "Choix et effort",
+      "reference_version": "nod-v0.10.9",
+      "location": "Settings Models",
+      "prerequisite": "Accès fournisseur ou serveur local compatible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/models.mdx"
+    },
+    {
+      "id": "F168",
+      "category": "Modèles",
+      "name": "Capacités image et audio",
+      "reference_version": "nod-v0.10.9",
+      "location": "Settings Models",
+      "prerequisite": "Accès fournisseur ou serveur local compatible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/models.mdx"
+    },
+    {
+      "id": "F169",
+      "category": "Modèles",
+      "name": "Rechargement du catalogue",
+      "reference_version": "nod-v0.10.9",
+      "location": "Settings Models",
+      "prerequisite": "Accès fournisseur ou serveur local compatible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/models.mdx"
+    },
+    {
+      "id": "F170",
+      "category": "Modèles",
+      "name": "Modèles de secours",
+      "reference_version": "nod-v0.10.9",
+      "location": "Settings Models",
+      "prerequisite": "Accès fournisseur ou serveur local compatible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/models.mdx"
+    },
+    {
+      "id": "F171",
+      "category": "Modèles",
+      "name": "Rôles spécialisés",
+      "reference_version": "nod-v0.10.9",
+      "location": "Settings Models",
+      "prerequisite": "Accès fournisseur ou serveur local compatible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/connect/models.mdx"
+    },
+    {
+      "id": "F172",
+      "category": "Usage",
+      "name": "Registre de coûts",
+      "reference_version": "nod-v0.10.9",
+      "location": "Usage",
+      "prerequisite": "Prix ou usage connus selon fournisseur",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/spending.md"
+    },
+    {
+      "id": "F173",
+      "category": "Usage",
+      "name": "Limite mensuelle",
+      "reference_version": "nod-v0.10.9",
+      "location": "Usage",
+      "prerequisite": "Prix ou usage connus selon fournisseur",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/spending.md"
+    },
+    {
+      "id": "F174",
+      "category": "Usage",
+      "name": "Budget automatique",
+      "reference_version": "nod-v0.10.9",
+      "location": "Usage",
+      "prerequisite": "Prix ou usage connus selon fournisseur",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/spending.md"
+    },
+    {
+      "id": "F175",
+      "category": "Usage",
+      "name": "Point de dépense de tâche",
+      "reference_version": "nod-v0.10.9",
+      "location": "Usage",
+      "prerequisite": "Prix ou usage connus selon fournisseur",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/spending.md"
+    },
+    {
+      "id": "F176",
+      "category": "Usage",
+      "name": "Détail des actions",
+      "reference_version": "nod-v0.10.9",
+      "location": "Usage",
+      "prerequisite": "Prix ou usage connus selon fournisseur",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/spending.md"
+    },
+    {
+      "id": "F177",
+      "category": "Usage",
+      "name": "Relevé et export",
+      "reference_version": "nod-v0.10.9",
+      "location": "Usage",
+      "prerequisite": "Prix ou usage connus selon fournisseur",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/use/spending.md"
+    },
+    {
+      "id": "F178",
+      "category": "Confiance",
+      "name": "Vérification d’intention",
+      "reference_version": "nod-v0.10.9",
+      "location": "Serveur et confirmations",
+      "prerequisite": "Source d’autorité admissible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/approvals.mdx"
+    },
+    {
+      "id": "F179",
+      "category": "Confiance",
+      "name": "Appel de vérificateur séparé",
+      "reference_version": "nod-v0.10.9",
+      "location": "Serveur et confirmations",
+      "prerequisite": "Source d’autorité admissible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/approvals.mdx"
+    },
+    {
+      "id": "F180",
+      "category": "Confiance",
+      "name": "Validation de la source",
+      "reference_version": "nod-v0.10.9",
+      "location": "Serveur et confirmations",
+      "prerequisite": "Source d’autorité admissible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/approvals.mdx"
+    },
+    {
+      "id": "F181",
+      "category": "Confiance",
+      "name": "Contrôle d’instruction",
+      "reference_version": "nod-v0.10.9",
+      "location": "Serveur et confirmations",
+      "prerequisite": "Source d’autorité admissible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/approvals.mdx"
+    },
+    {
+      "id": "F182",
+      "category": "Confiance",
+      "name": "Confirmation liée",
+      "reference_version": "nod-v0.10.9",
+      "location": "Serveur et confirmations",
+      "prerequisite": "Source d’autorité admissible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/approvals.mdx"
+    },
+    {
+      "id": "F183",
+      "category": "Confiance",
+      "name": "Usage unique",
+      "reference_version": "nod-v0.10.9",
+      "location": "Serveur et confirmations",
+      "prerequisite": "Source d’autorité admissible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/approvals.mdx"
+    },
+    {
+      "id": "F184",
+      "category": "Confiance",
+      "name": "Refus après arrêt",
+      "reference_version": "nod-v0.10.9",
+      "location": "Serveur et confirmations",
+      "prerequisite": "Source d’autorité admissible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/approvals.mdx"
+    },
+    {
+      "id": "F185",
+      "category": "Confiance",
+      "name": "Préservation d’incertitude",
+      "reference_version": "nod-v0.10.9",
+      "location": "Serveur et confirmations",
+      "prerequisite": "Source d’autorité admissible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/approvals.mdx"
+    },
+    {
+      "id": "F186",
+      "category": "Confiance",
+      "name": "Données externes non autoritaires",
+      "reference_version": "nod-v0.10.9",
+      "location": "Serveur et confirmations",
+      "prerequisite": "Source d’autorité admissible",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/trust/approvals.mdx"
+    },
+    {
+      "id": "F187",
+      "category": "Exploitation",
+      "name": "Démarrage à la session",
+      "reference_version": "nod-v0.10.9",
+      "location": "Application ou serveur",
+      "prerequisite": "Configuration et droits adaptés",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/deploy/server-operations.md"
+    },
+    {
+      "id": "F188",
+      "category": "Exploitation",
+      "name": "Hôte maintenu actif",
+      "reference_version": "nod-v0.10.9",
+      "location": "Application ou serveur",
+      "prerequisite": "Configuration et droits adaptés",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/deploy/server-operations.md"
+    },
+    {
+      "id": "F189",
+      "category": "Exploitation",
+      "name": "Mise à jour qualifiée",
+      "reference_version": "nod-v0.10.9",
+      "location": "Application ou serveur",
+      "prerequisite": "Configuration et droits adaptés",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/deploy/server-operations.md"
+    },
+    {
+      "id": "F190",
+      "category": "Exploitation",
+      "name": "Sauvegarde complète",
+      "reference_version": "nod-v0.10.9",
+      "location": "Application ou serveur",
+      "prerequisite": "Configuration et droits adaptés",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/deploy/server-operations.md"
+    },
+    {
+      "id": "F191",
+      "category": "Exploitation",
+      "name": "Restauration neuve",
+      "reference_version": "nod-v0.10.9",
+      "location": "Application ou serveur",
+      "prerequisite": "Configuration et droits adaptés",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/deploy/server-operations.md"
+    },
+    {
+      "id": "F192",
+      "category": "Exploitation",
+      "name": "Rotation de jeton",
+      "reference_version": "nod-v0.10.9",
+      "location": "Application ou serveur",
+      "prerequisite": "Configuration et droits adaptés",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/deploy/server-operations.md"
+    },
+    {
+      "id": "F193",
+      "category": "Exploitation",
+      "name": "Suppression des données",
+      "reference_version": "nod-v0.10.9",
+      "location": "Application ou serveur",
+      "prerequisite": "Configuration et droits adaptés",
+      "evidence_level": "documenté dans la référence ; qualification réelle dépendante de l’installation",
+      "source": "https://github.com/n8n-io/nod/blob/nod-v0.10.9/docs/src/content/docs/deploy/server-operations.md"
+    }
+  ]
+}

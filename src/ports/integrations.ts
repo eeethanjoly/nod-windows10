@@ -261,6 +261,20 @@ export interface IntegrationBackoff {
   status: number;
   code?: IntegrationConnectionError['code'];
 }
+export const connectionServiceRefusalCodes = [
+  'installation_busy',
+  'public_budget_exceeded',
+  'service_unavailable',
+  'security_service_unavailable',
+] as const;
+export function isConnectionServiceRefusal(error: unknown): error is IntegrationConnectionError {
+  return (
+    error instanceof IntegrationConnectionError &&
+    (error.status === 429 || error.status === 503) &&
+    connectionServiceRefusalCodes.some((code) => code === error.code)
+  );
+}
+export class ScheduledAppReadError extends Error {}
 export interface SentEmail {
   from: string;
   to: string[];

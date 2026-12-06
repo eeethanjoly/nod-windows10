@@ -1,3 +1,4 @@
+import { connectionServiceRefusalCodes } from '../../ports/integrations.ts';
 import {
   APIPromise,
   APIConnectionTimeoutError,
@@ -21,12 +22,7 @@ import type { IntegrationIdentityCheckpoint } from '../../ports/integration-iden
 import { loadIntegrationIdentity } from './identity.ts';
 
 const stateSchema = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
-const refusalCode = z.enum([
-  'installation_busy',
-  'public_budget_exceeded',
-  'service_unavailable',
-  'security_service_unavailable',
-]);
+const refusalCode = z.enum(connectionServiceRefusalCodes);
 const pendingPrefix = 'pending_';
 const browserKeySchema = z
   .object({

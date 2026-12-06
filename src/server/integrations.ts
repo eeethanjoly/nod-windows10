@@ -10,6 +10,7 @@ import {
   IntegrationCatalogAccessDenied,
   IntegrationCatalogFailure,
   IntegrationConnectionError,
+  isConnectionServiceRefusal,
   IntegrationInboxCursorExpired,
   IntegrationInboxTransientError,
   IntegrationPermissionError,
@@ -197,6 +198,8 @@ function requestFailure(prefix: string, error: unknown) {
   return Object.assign(
     new IntegrationError(failure(prefix, error), 502),
     status.success ? { upstreamStatus: status.data.status } : {},
+    notRunMarker.safeParse(error).success ? { notRun: true } : {},
+    isConnectionServiceRefusal(error) ? { cause: error } : {},
   );
 }
 function messageIdentity(data: Record<string, unknown>, field: 'message' | 'thread') {
@@ -408,6 +411,12 @@ export async function createIntegrations(pool: Pool, options: IntegrationOptions
     )
       return;
     const reason = `${wait.code ? `${wait.code}, ` : ''}HTTP ${wait.status}`;
+    const refusal = new IntegrationConnectionError(
+      wait.status === 429 ? 'rate_limit' : 'unavailable',
+      'session',
+      wait.status,
+      wait.code,
+    );
     throw Object.assign(
       new IntegrationError(
         `The connection service ${wait.status === 429 ? 'is rate limiting this install' : 'is unavailable'} (${reason}), so Nod is not calling it until ${new Date(wait.until).toISOString()}. ${
@@ -417,7 +426,11 @@ export async function createIntegrations(pool: Pool, options: IntegrationOptions
         }`,
         wait.status,
       ),
-      { status: wait.status, notRun: true },
+      {
+        status: wait.status,
+        notRun: true,
+        ...(isConnectionServiceRefusal(refusal) ? { cause: refusal } : {}),
+      },
     );
   }
 

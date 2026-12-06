@@ -1748,14 +1748,16 @@ async function failTurn(
     contextExhausted,
     cause,
     onlyExpired = false,
+    expectedFence,
     expected = false,
     type,
   }: {
     next?: string;
-    failure?: 'model' | 'offline' | 'unknown';
+    failure?: 'model' | 'offline' | 'connection_service' | 'unknown';
     contextExhausted?: boolean;
     cause?: Pick<ScheduleRunPresentation, 'reason' | 'code' | 'link'>;
     onlyExpired?: boolean;
+    expectedFence?: number;
     expected?: boolean;
     type?: string;
   } = {},
@@ -1802,8 +1804,9 @@ async function failTurn(
                AND NOT EXISTS (SELECT 1 FROM tasks t WHERE t.owner_id=$2 AND t.source_message_id=m.id AND t.state='open'))) AS handed_off
          FROM turns u WHERE u.id=$1 AND u.owner_id=$2 AND u.status='running'
            AND (NOT $4::boolean OR (u.lease_expires_at IS NOT NULL AND u.lease_expires_at<=now()))
+           AND ($5::integer IS NULL OR u.fence_token=$5)
          FOR UPDATE`,
-        [turnId, ownerId, thread.id, onlyExpired],
+        [turnId, ownerId, thread.id, onlyExpired, expectedFence ?? null],
       )
     ).rows[0];
     if (!turn) return;
@@ -1842,7 +1845,9 @@ async function failTurn(
   const message =
     failure === 'model'
       ? `${body}\n\n[Change the model or check its connection in ${appPages['/settings/models']}](/settings/models).`
-      : body;
+      : failure === 'connection_service' && turn.outside_action
+        ? `${body}\n\nAn action started outside Nod may have taken effect. Check it before starting this work again.`
+        : body;
   await transaction(async (client) => {
     if ((await lockThread(client)).id !== turn.thread_id) return;
     const current = await client.query(
@@ -2366,7 +2371,7 @@ async function executeTurn(turn: any, dependencies: ThreadDependencies) {
     'failed';
   let waitingReason: 'question' | 'approval' | 'credentials' | undefined;
   let limited = false;
-  let failure: 'model' | 'offline' | 'unknown' = 'unknown';
+  let failure: 'model' | 'offline' | 'connection_service' | 'unknown' = 'unknown';
   let modelFailure: ModelFailure = { kind: 'unknown' };
   let modelOutput = false;
   let settledTurn = false;
@@ -3246,7 +3251,7 @@ async function executeTurn(turn: any, dependencies: ThreadDependencies) {
       },
       publishBrowserFile: attachFile,
     });
-    if (!['succeeded', 'waiting_credentials', 'waiting_user'].includes(result.status))
+    if (!['succeeded', 'failed', 'waiting_credentials', 'waiting_user'].includes(result.status))
       throw new Error('Invalid turn result.');
     if (taskContext && result.status === 'succeeded' && result.result)
       await post(result.result, shared.splice(0));
@@ -3346,6 +3351,7 @@ async function executeTurn(turn: any, dependencies: ThreadDependencies) {
       afterRollback(client, () => {
         questionRolledBack = true;
       });
+      if (result.status === 'failed') return;
       if (result.status === 'succeeded') {
         await cardInteractions.fulfillSession(client, turn.session_id);
         if (!(await finishTurn(client, turnId, 'succeeded'))) return;
@@ -3433,6 +3439,18 @@ async function executeTurn(turn: any, dependencies: ThreadDependencies) {
       return;
     }
     settledTurn = true;
+    if (result.status === 'failed' && !signal.aborted) {
+      outcome = 'failed';
+      failure = 'connection_service';
+      const failed = await failTurn(
+        turnId,
+        dependencies.present,
+        result.error ?? 'The connection service refused a scheduled app read.',
+        { expected: true, failure, expectedFence: fenceToken },
+      );
+      if (!failed) outcome = signal.aborted && !leaseLost ? 'cancelled' : 'interrupted';
+      return;
+    }
     outcome = signal.aborted ? 'cancelled' : result.status;
     if (outcome === 'waiting_credentials') waitingReason = 'credentials';
     else if (outcome === 'waiting_user') waitingReason = result.waitingFor ?? 'question';

@@ -47,6 +47,7 @@ import {
   IntegrationCatalogAccessDenied,
   IntegrationCatalogFailure,
   IntegrationConnectionError,
+  isConnectionServiceRefusal,
   IntegrationInboxTransientError,
   IntegrationPermissionError,
   type IntegrationFile,
@@ -13518,6 +13519,45 @@ test('a refused file upload keeps the connection service reason in the pause', a
   assert.equal(service.provider.connectionBackoff!()?.code, 'installation_busy');
 });
 
+test('only known connection refusals are classified and uncertain writes are dispatched once', async (t) => {
+  for (const [status, code, refused] of [
+    [503, 'service_unavailable', true],
+    [503, 'provider_request_failed', false],
+    [502, 'provider_request_failed', false],
+  ] as const)
+    await t.test(status + '-' + code, async (t) => {
+      const service = await connectionServiceFixture(t);
+      service.reply(() => Response.json({ error: code }, { status }));
+      await assert.rejects(service.send(), (error: Error & { notRun?: boolean }) => {
+        assert.equal(isConnectionServiceRefusal(error), refused);
+        assert.equal(error.notRun, undefined);
+        assert.match(error.message, new RegExp(String(status)));
+        return true;
+      });
+      assert.equal(service.executions(), 1);
+    });
+});
+
+test('a refused tool search or app request names the connection service reason and status', async (t) => {
+  const service = await connectionServiceFixture(t);
+  service.reply(() => Response.json({ error: 'security_service_unavailable' }, { status: 503 }));
+  const session = await service.provider.createSession('fixture-owner', {
+    gmail: 'ca_fixture_wait',
+  });
+  for (const request of [
+    () => session.search('GMAIL_FETCH_EMAILS'),
+    () => session.execute('GMAIL_FETCH_EMAILS', {}, 'ca_fixture_wait'),
+  ])
+    await assert.rejects(request(), (error: Error & { status?: number }) => {
+      assert.equal(error.status, 503);
+      assert.match(
+        error.message,
+        /refused this request: security_service_unavailable\. HTTP 503\./,
+      );
+      return true;
+    });
+});
+
 test(
   'a connection service wait skips background reads across apps, refuses writes and lets an owner read try once',
   { skip: !process.env.TEST_DATABASE_URL },
@@ -13569,6 +13609,7 @@ test(
           );
           assert.match(error.message, /Do not retry this source now/);
           assert.equal(error.status, 429);
+          assert(isConnectionServiceRefusal(error.cause));
           return true;
         }),
       ),

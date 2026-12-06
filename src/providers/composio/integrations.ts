@@ -1,3 +1,4 @@
+import { isConnectionServiceRefusal } from '../../ports/integrations.ts';
 import { setTimeout as delay } from 'node:timers/promises';
 import { APIError } from '@composio/client';
 import type { Composio, ToolRouterSession } from '@composio/core';
@@ -242,6 +243,14 @@ function connectionFailure(phase: IntegrationConnectionError['phase'], signal?: 
       );
     throw error;
   };
+}
+
+function connectionRefusal(error: unknown, signal?: AbortSignal) {
+  const failure = proxyRequestFailure(error, signal);
+  const code = connectionCode(failure?.code);
+  if (!failure || !code) return;
+  const refusal = new IntegrationConnectionError(failure.reason, 'session', failure.status, code);
+  return isConnectionServiceRefusal(refusal) ? refusal : undefined;
 }
 
 export function createComposioProvider(options: {
@@ -614,8 +623,14 @@ export function createComposioProvider(options: {
           };
         } catch (error) {
           signal?.throwIfAborted();
-          throw new Error(
-            `The app tool schemas could not be loaded: ${error instanceof Error ? error.message : String(error)}`,
+          const refusal = connectionRefusal(error, signal);
+          if (refusal) throw refusal;
+          const status = proxyRequestFailure(error, signal)?.status;
+          throw Object.assign(
+            new Error(
+              `The app tool schemas could not be loaded: ${error instanceof Error ? error.message : String(error)}`,
+            ),
+            status === undefined ? {} : { status },
           );
         }
       },
@@ -689,6 +704,8 @@ export function createComposioProvider(options: {
                 ),
                 { status: 404 },
               );
+            const refusal = connectionRefusal(error, signal);
+            if (refusal) throw refusal;
             const kind = error instanceof Error ? error.constructor.name : '';
             const reason =
               kind === 'APIConnectionTimeoutError'

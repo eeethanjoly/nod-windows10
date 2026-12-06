@@ -557,6 +557,12 @@ export const toolDefinitions = {
       presentation: Type.Optional(presentation),
       replyToMessageId: Type.Optional(Type.String({ pattern: '^[0-9a-fA-F-]{36}$' })),
       intent: Type.Optional(literals(['update', 'final', 'handoff'])),
+      scheduleCompleted: Type.Optional(
+        Type.Literal(true, {
+          description:
+            'Use with final when a fallback fulfills a schedule after a connection refusal.',
+        }),
+      ),
     }),
     true,
   ),
@@ -1231,8 +1237,9 @@ export function nodTools(
     step: { action: string; text?: string; key?: string },
     page: BrowserObservation,
     choice?: string,
+    completedWork = true,
   ) => {
-    turn.visited(browserId, page.url);
+    turn.visited(browserId, page.url, completedWork && !page.unmet && Boolean(page.text.trim()));
     const key = pageKey(page.url);
     const same = typedPage === key || !typedPage;
     if (key !== typedPage) {
@@ -1267,8 +1274,9 @@ export function nodTools(
     step: { action: string; text?: string; key?: string; full?: boolean },
     page: BrowserObservation,
     choice?: string,
+    completedWork = true,
   ) => {
-    recordObservation(step, page, choice);
+    recordObservation(step, page, choice, completedWork);
     if (step.action === 'evaluate' || step.action === 'tab_list')
       return `URL: ${page.url}\n${page.text}`;
     return differ.format(page.url, page.text, {
@@ -1529,6 +1537,12 @@ export function nodTools(
           : [],
     },
     bind(toolDefinitions.send_message, async (p) => {
+      if (p.scheduleCompleted && !p.text.trim() && p.presentation === undefined)
+        return {
+          delivered: true,
+          presentation: 'none',
+          message: 'Recorded that the scheduled work is complete.',
+        };
       const visual =
         p.presentation === undefined
           ? undefined
@@ -1708,6 +1722,8 @@ export function nodTools(
             observation: observed(
               { action: 'snapshot' },
               await computer.act(browserId, { action: 'snapshot' }, signal),
+              undefined,
+              false,
             ),
           };
         } catch {

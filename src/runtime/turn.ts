@@ -29,6 +29,6 @@ export interface Turn {
   ): Promise<boolean>;
   checkInCost?(): { spent: string; plan: string } | undefined;
   confirm(result: unknown): Promise<unknown>;
-  visited(browserId: string, url: string): void;
+  visited(browserId: string, url: string, observed?: boolean): void;
   delegate?(title: string, instruction: string): Promise<string>;
 }

@@ -46,6 +46,7 @@ import {
 import { untrustedBlock } from '../src/shared/untrusted.ts';
 import { fakeComputer, fakeWorkspace } from './runtime-fixtures.ts';
 import { BrowserActionError } from '../src/ports/computer.ts';
+import { ScheduledAppReadError } from '../src/ports/integrations.ts';
 import { createMailCheck } from '../src/server/mail-check.ts';
 import type { MemoryCurator } from '../src/ports/memory-curator.ts';
 import { createMemoryRecall } from '../src/server/memory-recall.ts';
@@ -4733,4 +4734,117 @@ describe('memory evidence resend through the runtime', () => {
     assert.equal(memory(second)?.alreadyInConversation, 1);
     assert.deepEqual(ids(await turn({ ids: [], messages: everything })), [last.id]);
   });
+});
+
+test('scheduled connection refusals need fresh successful work before completion', async (t) => {
+  for (const kind of [
+    'unrecovered',
+    'memory',
+    'lookup',
+    'cli-failed',
+    'cli-missing',
+    'mcp-error',
+    'partial-files',
+    'browser-unmet',
+    'sign-in',
+    'browser-run-empty',
+    'browser',
+    'browser-quiet',
+    'new-refusal',
+    'normal',
+  ] as const)
+    await t.test(kind, async () => {
+      let calls = 0;
+      const events: string[] = [];
+      const success = ['browser', 'browser-quiet', 'normal'].includes(kind);
+      const outcome = await fixture(
+        async (tools, emit) => {
+          emit({ type: 'message_start' });
+          if (kind !== 'normal')
+            await assert.rejects(
+              call(tools, 'apps', { action: 'SEARCH_TOOLS', args: { query: 'GMAIL_GET_PROFILE' } }),
+            );
+          if (kind === 'memory')
+            await call(tools, 'memory', {
+              action: 'memory_find',
+              args: { query: 'Synthetic Gmail' },
+            });
+          if (kind === 'lookup')
+            await call(tools, 'apps', {
+              action: 'SEARCH_TOOLS',
+              args: { query: 'GMAIL_GET_PROFILE' },
+            });
+          if (kind === 'cli-failed' || kind === 'cli-missing')
+            await call(tools, 'apps', { action: 'CONNECTED_CLI', args: {} });
+          if (kind === 'mcp-error' || kind === 'partial-files')
+            await call(tools, 'apps', { action: 'FIXTURE_READ', args: {} });
+          if (kind === 'sign-in')
+            await call(tools, 'sign_in', {
+              origin: 'https://example.com',
+              message: 'Synthetic sign-in only.',
+            });
+          if (kind === 'browser-run-empty')
+            await call(tools, 'browser_run', { code: 'return 42;' });
+          if (['browser', 'browser-quiet', 'browser-unmet', 'new-refusal'].includes(kind))
+            await call(tools, 'browser', { action: 'open', url: 'https://example.com/' });
+          if (kind === 'new-refusal')
+            await assert.rejects(call(tools, 'apps', { action: 'SECOND_REFUSAL', args: {} }));
+          const finish = () =>
+            call(tools, 'send_message', {
+              text: kind === 'browser-quiet' ? '' : 'Synthetic result.',
+              intent: 'final',
+              ...(kind === 'normal' ? {} : { scheduleCompleted: true }),
+            });
+          if (success) await finish();
+          else await assert.rejects(finish);
+          emit({ type: 'message_end', status: 'succeeded' });
+        },
+        {
+          background: true,
+          requestCredential: async () => ({ filled: true }),
+          emit: async (type) => {
+            events.push(type);
+          },
+          integration: async (action) => {
+            calls++;
+            if (action === 'SECOND_REFUSAL' || (kind !== 'normal' && calls === 1))
+              throw new ScheduledAppReadError(
+                'The connection service refused this request: service_unavailable. HTTP 503.',
+              );
+            if (kind === 'cli-failed') return { exitCode: 1, output: 'Synthetic failure' };
+            if (kind === 'cli-missing') return {};
+            if (kind === 'mcp-error')
+              return { isError: true, content: [{ type: 'text', text: 'Synthetic failure' }] };
+            if (kind === 'partial-files') return { files: [], failed: ['synthetic-file'] };
+            return { tools: [] };
+          },
+        },
+        {
+          computer: fakeComputer({
+            act: async () => ({
+              text: 'Fixture page',
+              url: 'https://example.com/',
+              ...(kind === 'browser-unmet' ? { unmet: true as const } : {}),
+            }),
+          }),
+        },
+      );
+      assert.equal(outcome.result.status, success ? 'succeeded' : 'failed');
+      assert(events.includes(success ? 'agent_complete' : 'agent_failed'));
+      assert(!events.includes(success ? 'agent_failed' : 'agent_complete'));
+      assert.equal(outcome.replies.length, kind === 'browser' || kind === 'normal' ? 1 : 0);
+      assert.equal(
+        calls,
+        kind === 'normal'
+          ? 0
+          : kind === 'lookup' ||
+              kind === 'cli-failed' ||
+              kind === 'cli-missing' ||
+              kind === 'mcp-error' ||
+              kind === 'partial-files' ||
+              kind === 'new-refusal'
+            ? 2
+            : 1,
+      );
+    });
 });

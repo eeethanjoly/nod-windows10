@@ -38,6 +38,8 @@ import {
 } from '../ports/agent.ts';
 import type { Computer, Workspace, WorkspaceSession } from '../ports/computer.ts';
 import { BrowserActionError } from '../ports/computer.ts';
+import { ScheduledAppReadError } from '../ports/integrations.ts';
+import { completedWorkResult } from '../shared/app-request-result.ts';
 import { threadIdentity } from '../ports/thread-identity.ts';
 import {
   compactHistory,
@@ -373,6 +375,12 @@ export function createAgentRuntime(dependencies: {
     let contextExhausted = false;
     let modelFailure: ModelFailure | undefined;
     let modelIncomplete: 'output' | 'context' | undefined;
+    let scheduledReadFailure: string | undefined;
+    let fallbackSucceeded = false;
+    let scheduleCompleted = false;
+    let runFailed = false;
+    let refusalRevision = 0;
+    const fallbackEvidence = new AsyncLocalStorage<number>();
     const progress = toolProgress();
     let completed = false;
     let lastReply = '';
@@ -785,15 +793,36 @@ export function createAgentRuntime(dependencies: {
           assertActive();
           await context.emit('tool_start', label, event({ command }));
           assertActive();
-          const output = await untilAborted(nestedCalls.run(nested, execute), signal);
+          const reply =
+            name === 'send_message'
+              ? (params as { intent?: unknown; scheduleCompleted?: unknown } | null)
+              : null;
+          if (
+            reply?.scheduleCompleted &&
+            (!scheduledReadFailure || !fallbackSucceeded || reply.intent !== 'final')
+          )
+            throw new Error(
+              'scheduleCompleted is only for a final result after another tool in this run fulfilled the schedule despite a connection service refusal.',
+            );
+          if (scheduledReadFailure && reply?.intent === 'final' && !reply.scheduleCompleted)
+            throw new Error(
+              'A connection service refusal blocked this scheduled run. Send a final result only with scheduleCompleted true after another tool fulfilled the schedule. Otherwise end without a final reply: Nod reports the failure to the owner.',
+            );
+          const observedRefusal = refusalRevision;
+          const output = await untilAborted(
+            fallbackEvidence.run(observedRefusal, () => nestedCalls.run(nested, execute)),
+            signal,
+          );
           signal.throwIfAborted();
           if (name === 'computer') learnComputerApps(params, output);
           if (
-            name === 'send_message' &&
-            (params as { intent?: unknown } | null)?.intent === 'final'
+            reply?.intent === 'final' &&
+            (output as ReplyDelivery).delivered &&
+            revision === requestRevision
           ) {
-            const delivery = output as ReplyDelivery;
-            if (delivery.delivered && revision === requestRevision) finalDelivered = true;
+            finalDelivered = true;
+            scheduleCompleted =
+              reply.scheduleCompleted === true && observedRefusal === refusalRevision;
           }
           if (name === 'task' || name === 'share_file') taskRecorded = true;
           if (
@@ -839,6 +868,21 @@ export function createAgentRuntime(dependencies: {
               output !== null &&
               Object.keys(output).join() === 'steps,stopped,result' &&
               (output as { result?: unknown }).result === confirmationNotice);
+          if (
+            scheduledReadFailure &&
+            observedRefusal === refusalRevision &&
+            !notice &&
+            ((name === 'apps' &&
+              !['SEARCH_TOOLS', 'COMPOSIO_GET_TOOL_SCHEMAS', 'COMPOSIO_SEARCH_TOOLS'].includes(
+                String((params as { action?: unknown })?.action),
+              )) ||
+              ['bash', 'read', 'write', 'edit'].includes(name)) &&
+            completedWorkResult(
+              name === 'apps' ? String((params as { action?: unknown })?.action) : name,
+              output,
+            )
+          )
+            fallbackSucceeded = true;
           if (
             !nested &&
             !notice &&
@@ -896,6 +940,15 @@ export function createAgentRuntime(dependencies: {
               ? { failure: error instanceof MessageRejectedError ? error.reason : 'delivery' }
               : {}),
           });
+          if (!signal.aborted && error instanceof ScheduledAppReadError) {
+            scheduledReadFailure = failure;
+            refusalRevision++;
+            fallbackSucceeded = false;
+            scheduleCompleted = false;
+            throw new Error(
+              `${failure}\nContinue with any available fallback. If you fulfill the schedule another way, use send_message with intent "final" and scheduleCompleted true. Use empty text if no reply is needed. If this refusal still prevents completion, end without a final reply: Nod marks the run failed, tells the owner why, and does not retry it.`,
+            );
+          }
           if (
             !signal.aborted &&
             !stopped &&
@@ -1061,7 +1114,9 @@ export function createAgentRuntime(dependencies: {
                     },
                     { additionalProperties: false },
                   )
-                : tool.parameters;
+                : name === 'send_message' && !context.background
+                  ? Type.Omit(tool.parameters, ['scheduleCompleted'])
+                  : tool.parameters;
             const deferredByRole = coordinator && (name === 'computer' || name === 'files');
             const eager = Boolean(tool.eager && !deferredByRole);
             const deferred = (tool as Partial<Pick<AgentTool, 'deferred'>>).deferred;
@@ -1248,7 +1303,9 @@ export function createAgentRuntime(dependencies: {
               }
             : undefined,
         confirm,
-        visited: (browserId: string, url: string) => {
+        visited: (browserId: string, url: string, observed = false) => {
+          if (scheduledReadFailure && observed && fallbackEvidence.getStore() === refusalRevision)
+            fallbackSucceeded = true;
           const host = URL.parse(url)?.host;
           if (host) sites.set(browserId, host);
         },
@@ -1902,6 +1959,10 @@ export function createAgentRuntime(dependencies: {
           : '';
       waitingForUser = status !== 'succeeded';
       completed = true;
+      if (status === 'succeeded' && scheduledReadFailure && !scheduleCompleted) {
+        runFailed = true;
+        return { status: 'failed', error: scheduledReadFailure };
+      }
       if (!compactedDuringTurn) preparedMemory?.commit();
       return {
         status,
@@ -1931,7 +1992,13 @@ export function createAgentRuntime(dependencies: {
         if (!screened)
           await context
             .emit(
-              waitingForUser ? 'agent_waiting' : !completed ? 'agent_failed' : 'agent_complete',
+              runFailed
+                ? 'agent_failed'
+                : waitingForUser
+                  ? 'agent_waiting'
+                  : !completed
+                    ? 'agent_failed'
+                    : 'agent_complete',
               'Main agent',
               { execution },
             )

@@ -34,7 +34,7 @@ import {
   type RuntimeContext,
   type RuntimeResult,
 } from '../src/ports/agent.ts';
-import type { ConnectedApp } from '../src/ports/integrations.ts';
+import { ScheduledAppReadError, type ConnectedApp } from '../src/ports/integrations.ts';
 import type { MemoryCurator } from '../src/ports/memory-curator.ts';
 import { ObjectStoreConflict, type PrivateObjectStore } from '../src/ports/object-storage.ts';
 import { createAgentRuntime, webTarget } from '../src/runtime/index.ts';
@@ -83,6 +83,7 @@ test(
     });
     const databaseUrl = new URL(process.env.TEST_DATABASE_URL!);
     databaseUrl.searchParams.set('options', `-c search_path=${schema}`);
+    databaseUrl.searchParams.set('application_name', schema);
     process.env.DATABASE_URL = databaseUrl.href;
     process.env.PGBOSS_SCHEMA = bossSchema;
     process.env.NOD_DATA_ROOT = root;
@@ -4379,6 +4380,316 @@ test(
         assert.notEqual(paused.reason, restarted.reason);
       });
 
+      await t.test(
+        'a refused scheduled read cannot settle a replaced or stopped lease',
+        async (t) => {
+          const { createLedger } = await import('../src/server/ledger.ts');
+          await createLedger({ pool: db.pool, ownerId }).initialize();
+          for (const change of ['newer-worker', 'stop'] as const) {
+            await t.test(change, async (t) => {
+              await waitFor(settledThread);
+              const previousObserver = inspectObserver;
+              const scheduleId = randomUUID();
+              const prompt = 'connection-refusal-fence-' + change + '-' + randomUUID();
+              const usageId = 'synthetic-fenced-cost-' + randomUUID();
+              let entered = false;
+              let releaseRun!: () => void;
+              const holdRun = new Promise<void>((resolve) => {
+                releaseRun = resolve;
+              });
+              let runtimeContext: RuntimeContext | undefined;
+              let turnId: string | undefined;
+              t.after(async () => {
+                releaseRun();
+                inspectObserver = previousObserver;
+                if (turnId) {
+                  await db.pool.query(
+                    "UPDATE turns SET status='cancelled',fence_token=fence_token+1,lease_expires_at=NULL WHERE id=$1 AND owner_id=$2 AND status='running'",
+                    [turnId, ownerId],
+                  );
+                  await db.pool.query('DELETE FROM model_usage WHERE id=$1 AND owner_id=$2', [
+                    usageId,
+                    ownerId,
+                  ]);
+                  await db.pool.query(
+                    'DELETE FROM schedule_runs WHERE turn_id=$1 AND owner_id=$2',
+                    [turnId, ownerId],
+                  );
+                }
+                await db.pool.query('DELETE FROM schedules WHERE id=$1 AND owner_id=$2', [
+                  scheduleId,
+                  ownerId,
+                ]);
+              });
+              inspectObserver = async (context) => {
+                if (context.prompt !== prompt) return previousObserver?.(context);
+                runtimeContext = context;
+                entered = true;
+                await holdRun;
+                return {
+                  status: 'failed' as const,
+                  error:
+                    'The connection service refused this request: service_unavailable. HTTP 503.',
+                };
+              };
+              turnId = await transaction(async (client) => {
+                await client.query(
+                  "INSERT INTO schedules(id,owner_id,title,prompt,cron,time_zone,next_run_at) VALUES($1,$2,'Synthetic refused read',$3,'0 8 * * *','UTC',now()+interval '1 day')",
+                  [scheduleId, ownerId, prompt],
+                );
+                const id = await thread.enqueueTurn(prompt, {
+                  source: 'schedule',
+                  sourceId: 'schedule:' + scheduleId + ':' + randomUUID(),
+                  background: true,
+                  client,
+                });
+                await client.query(
+                  "INSERT INTO schedule_runs(id,owner_id,schedule_id,schedule_revision,job_id,title,turn_id,scheduled_for,time_zone) VALUES($1,$2,$3,0,$4,'Synthetic refused read',$5,now(),'UTC')",
+                  [randomUUID(), ownerId, scheduleId, randomUUID(), id],
+                );
+                return id;
+              }, db.pool);
+              await waitFor(() => entered);
+              assert.ok(runtimeContext);
+              const oldRunId = analyticsRuns.get(turnId);
+              assert.ok(oldRunId);
+              await db.pool.query(
+                'INSERT INTO model_usage(id,owner_id,turn_id,cost_usd,details) VALUES($1,$2,$3,0.125,$4::jsonb)',
+                [usageId, ownerId, turnId, JSON.stringify({ synthetic: true })],
+              );
+              const blocker = await db.pool.connect();
+              let locked = false;
+              let originalFence = 0;
+              try {
+                await blocker.query('BEGIN');
+                locked = true;
+                await thread.lockThread(blocker);
+                const blockerPid = (
+                  await blocker.query<{ pid: number }>('SELECT pg_backend_pid() AS pid')
+                ).rows[0]!.pid;
+                const current = (
+                  await blocker.query<{ fence_token: number }>(
+                    'SELECT fence_token FROM turns WHERE id=$1 AND owner_id=$2',
+                    [turnId, ownerId],
+                  )
+                ).rows[0];
+                assert.ok(current);
+                originalFence = Number(current.fence_token);
+                releaseRun();
+                await waitFor(async () => {
+                  const { rows } = await admin.query<{ blocked: boolean }>(
+                    "SELECT EXISTS(SELECT 1 FROM pg_stat_activity WHERE application_name=$1 AND wait_event_type='Lock' AND pid<>$2 AND $2=ANY(pg_blocking_pids(pid))) AS blocked",
+                    [schema, blockerPid],
+                  );
+                  return rows[0]!.blocked;
+                });
+                if (change === 'newer-worker') {
+                  await blocker.query(
+                    "UPDATE turns SET fence_token=fence_token+1,lease_expires_at=now()+interval '5 minutes',status='running',error=NULL WHERE id=$1 AND owner_id=$2",
+                    [turnId, ownerId],
+                  );
+                } else {
+                  await thread.cancelTurns(blocker, runtimeContext.threadId, {
+                    sessionId: runtimeContext.sessionId,
+                  });
+                }
+                await blocker.query('COMMIT');
+                locked = false;
+              } finally {
+                if (locked) await blocker.query('ROLLBACK');
+                blocker.release();
+              }
+              await waitFor(() =>
+                analyticsEvents.some(
+                  (event) =>
+                    event.event === 'turn_completed' && event.properties.run_id === oldRunId,
+                ),
+              );
+              const row = (
+                await db.pool.query<{
+                  status: string;
+                  fence_token: number;
+                  retry_count: number;
+                  error: string | null;
+                }>(
+                  'SELECT status,fence_token,retry_count,error FROM turns WHERE id=$1 AND owner_id=$2',
+                  [turnId, ownerId],
+                )
+              ).rows[0]!;
+              assert.equal(row.status, change === 'newer-worker' ? 'running' : 'cancelled');
+              if (change === 'newer-worker')
+                assert.equal(Number(row.fence_token), originalFence + 1);
+              assert.equal(row.retry_count, 0);
+              assert.equal(row.error, null);
+              assert.deepEqual(
+                (
+                  await db.pool.query(
+                    'SELECT text FROM messages WHERE turn_id=$1 AND owner_id=$2 AND stream_id=$3',
+                    [turnId, ownerId, 'failure:' + turnId],
+                  )
+                ).rows,
+                [],
+              );
+              assert.deepEqual(
+                (
+                  await db.pool.query(
+                    'SELECT cost_usd,details FROM model_usage WHERE id=$1 AND owner_id=$2',
+                    [usageId, ownerId],
+                  )
+                ).rows,
+                [{ cost_usd: 0.125, details: { synthetic: true } }],
+              );
+              const completed = analyticsEvents.find(
+                (event) => event.event === 'turn_completed' && event.properties.run_id === oldRunId,
+              );
+              assert.equal(
+                completed!.properties.outcome,
+                change === 'newer-worker' ? 'interrupted' : 'cancelled',
+              );
+            });
+          }
+        },
+      );
+
+      await t.test(
+        'a refused scheduled read preserves uncertainty about a dispatched fallback action',
+        async (t) => {
+          await waitFor(settledThread);
+          const previousObserver = inspectObserver;
+          const previousIntegration = dependencies.integration;
+          const previousPresenter = presentInterruption;
+          const scheduleId = randomUUID();
+          const prompt = 'connection-refusal-uncertain-write-' + randomUUID();
+          let turnId: string | undefined;
+          let writes = 0;
+          let attempted = false;
+          const runtime = createAgentRuntime({
+            agent: {
+              open: async (input) => ({
+                resumed: false,
+                abort() {},
+                dispose() {},
+                async prompt() {
+                  if (attempted) return;
+                  attempted = true;
+                  const apps = input.tools.find((tool) => tool.name === 'apps')!;
+                  const send = input.tools.find((tool) => tool.name === 'send_message')!;
+                  input.onEvent({ type: 'message_start' });
+                  await assert.rejects(
+                    apps.execute({
+                      action: 'SEARCH_TOOLS',
+                      args: { query: 'FIXTURE_READ' },
+                    }),
+                    /service_unavailable/,
+                  );
+                  await assert.rejects(
+                    apps.execute({ action: 'FIXTURE_WRITE', args: {} }),
+                    /Synthetic fallback response was lost/,
+                  );
+                  await assert.rejects(
+                    send.execute({
+                      text: 'The fallback action may have taken effect. Check the app before trying again.',
+                      intent: 'final',
+                    }),
+                    /connection service refusal blocked this scheduled run/,
+                  );
+                  input.onEvent({ type: 'message_end', status: 'succeeded' });
+                },
+              }),
+              dispose() {},
+            },
+            computer: fakeComputer(),
+            workspace: fakeWorkspace(),
+          });
+          t.after(async () => {
+            inspectObserver = previousObserver;
+            dependencies.integration = previousIntegration;
+            presentInterruption = previousPresenter;
+            await runtime.dispose();
+            if (turnId)
+              await db.pool.query('DELETE FROM schedule_runs WHERE turn_id=$1 AND owner_id=$2', [
+                turnId,
+                ownerId,
+              ]);
+            await db.pool.query('DELETE FROM schedules WHERE id=$1 AND owner_id=$2', [
+              scheduleId,
+              ownerId,
+            ]);
+          });
+          inspectObserver = async (context) =>
+            context.prompt === prompt ? runtime.runTurn(context) : previousObserver?.(context);
+          presentInterruption = async (...input) =>
+            input[3] === turnId
+              ? 'The connection service refused this request: service_unavailable. HTTP 503.'
+              : previousPresenter(...input);
+          dependencies.integration = async (turn, action, args, options) => {
+            if (turn.turnId !== turnId) return previousIntegration(turn, action, args, options);
+            if (action === 'SEARCH_TOOLS')
+              throw new ScheduledAppReadError(
+                'The connection service refused this request: service_unavailable. HTTP 503.',
+              );
+            assert.equal(action, 'FIXTURE_WRITE');
+            writes++;
+            await db.pool.query(
+              'UPDATE turns SET outside_action_at=COALESCE(outside_action_at,now()) WHERE id=$1 AND owner_id=$2',
+              [turn.turnId, ownerId],
+            );
+            throw Object.assign(new Error('Synthetic fallback response was lost after dispatch.'), {
+              status: 502,
+            });
+          };
+          turnId = await transaction(async (client) => {
+            await client.query(
+              "INSERT INTO schedules(id,owner_id,title,prompt,cron,time_zone,next_run_at) VALUES($1,$2,'Synthetic uncertain fallback',$3,'0 8 * * *','UTC',now()+interval '1 day')",
+              [scheduleId, ownerId, prompt],
+            );
+            const id = await thread.enqueueTurn(prompt, {
+              source: 'schedule',
+              sourceId: 'schedule:' + scheduleId + ':' + randomUUID(),
+              background: true,
+              client,
+            });
+            await client.query(
+              "INSERT INTO schedule_runs(id,owner_id,schedule_id,schedule_revision,job_id,title,turn_id,scheduled_for,time_zone) VALUES($1,$2,$3,0,$4,'Synthetic uncertain fallback',$5,now(),'UTC')",
+              [randomUUID(), ownerId, scheduleId, randomUUID(), id],
+            );
+            return id;
+          }, db.pool);
+          const notice = async () =>
+            (
+              await db.pool.query<{ text: string }>(
+                "SELECT text FROM messages WHERE turn_id=$1 AND owner_id=$2 AND role='assistant'",
+                [turnId, ownerId],
+              )
+            ).rows;
+          await waitFor(
+            async () => (await turnStatus(turnId!)) === 'failed' && (await notice()).length === 1,
+          );
+          assert.equal(writes, 1);
+          const [shown] = await notice();
+          assert.match(shown!.text, /service_unavailable.*HTTP 503/);
+          assert.match(
+            shown!.text,
+            /An action started outside Nod may have taken effect\. Check it before starting this work again\./,
+          );
+          assert.doesNotMatch(shown!.text, /Nothing was sent|did not (?:run|send|change)/i);
+          const row = (
+            await db.pool.query<{
+              status: string;
+              retry_count: number;
+              outside_action_at: Date;
+              error: string;
+            }>(
+              'SELECT status,retry_count,outside_action_at,error FROM turns WHERE id=$1 AND owner_id=$2',
+              [turnId, ownerId],
+            )
+          ).rows[0]!;
+          assert.equal(row.status, 'failed');
+          assert.equal(row.retry_count, 0);
+          assert.ok(row.outside_action_at instanceof Date);
+          assert.match(row.error, /service_unavailable.*HTTP 503/);
+        },
+      );
       await t.test(
         'scheduled runs deliver plain-text briefings, keep watch checks quiet, and survive transient retries and sleep lease expiry without interrupted telemetry',
         async (t) => {

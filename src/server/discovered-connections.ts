@@ -1,3 +1,4 @@
+import { appRequestSucceeded } from '../shared/app-request-result.ts';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { bundledApps, appAccessPath, type BundledApp } from './app-catalog.ts';
 import { appRequestUrl, appRequestHeaders } from './app-requests.ts';
@@ -1675,13 +1676,7 @@ export async function createDiscoveredConnections(
     const secrets: string[] = [];
     const hide = (value: unknown) =>
       secrets.reduce((result, secret) => redact(result, secret), value);
-    const succeeded = (value: unknown) => {
-      if (!value || typeof value !== 'object') return true;
-      if (action === 'CONNECTED_HTTP' && 'status' in value)
-        return typeof value.status === 'number' && value.status >= 200 && value.status < 300;
-      if (action === 'CONNECTED_CLI' && 'exitCode' in value) return value.exitCode === 0;
-      return !('isError' in value && value.isError === true);
-    };
+    const succeeded = (value: unknown) => appRequestSucceeded(action, value);
     try {
       return await withServiceAnalytics(
         options.analytics,

@@ -2,7 +2,7 @@
 >
 > Community adaptation targeting Windows 10 22H2 x64. Maintained independently of n8n; the upstream project does not support or endorse this edition. See the [Windows 10 installation and build guide](docs/src/content/docs/windows/windows-10.md), the [French feature and architecture reference](docs/reference-fr/00-lire-le-dossier.md), and the [qualification status](docs/windows10-community/QUALIFICATION.md).
 >
-> Server type checking, UI builds, and focused regression checks pass. Full qualification on Windows 10, including WSL browser and workspace startup, is still in progress. This fork is not a fully validated release. The upstream presentation follows below.
+> Server type checking, UI builds, and focused regression checks pass. An isolated Windows 10 run displayed the native welcome window and passed offline runtime, PostgreSQL, workspace, browser rendering, and local API checks. Models, connected accounts, audio, and existing-profile behavior remain unqualified. This fork is experimental. The upstream presentation follows below.
 
 <p align="center">
   <a href="https://nod.n8n.io#gh-dark-mode-only"><img src="docs/src/assets/readme/hero-dark.webp" alt="n8n presents Nod: open source personal agent with its own computer" width="100%" /></a>

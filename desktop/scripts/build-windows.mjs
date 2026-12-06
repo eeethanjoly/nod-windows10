@@ -111,7 +111,7 @@ configuration.version = process.env.NOD_DESKTOP_VERSION || configuration.version
 if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(configuration.version))
   throw new Error('The Windows release version is invalid.');
 const communityVersion =
-  process.env.NOD_WINDOWS_COMMUNITY_VERSION || `${configuration.version}-win10.1`;
+  process.env.NOD_WINDOWS_COMMUNITY_VERSION || `${configuration.version}-win10.2`;
 if (
   !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)-win10\.(0|[1-9]\d*)$/.test(communityVersion) ||
   !communityVersion.startsWith(`${configuration.version}-win10.`)

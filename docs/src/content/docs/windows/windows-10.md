@@ -7,6 +7,8 @@ sidebar:
 
 This community source branch lowers the Windows installer minimum to Windows 10 22H2 (build 19045) on x64. The official n8n Windows installer and PowerShell download script still require Windows 11. Build this branch to get the Windows 10 installer; the public download does not contain this change.
 
+This branch prepares community candidate `0.10.9-win10.2`. It has not yet been installed. Source checks and synthetic scheduled-run tests do not establish that the candidate works with an existing profile or a real model. The earlier native welcome-window and offline runtime checks belong to the `win10.1` base.
+
 The local assistant still needs WSL 2, hardware virtualization and enough free space for its private computer. Connecting to a server needs only the desktop app. A successful installation alone does not establish that the workspace and browser work on a particular Windows 10 PC.
 
 ## Prepare the build
@@ -50,7 +52,7 @@ The workspace and browser remain unavailable until their private computer starts
 
 The public build is named **Nod Windows 10 Community**, with installation ID `nod-windows10-community`. Its default app folder is `%LOCALAPPDATA%\Programs\Nod Windows 10 Community`. Its default profile is `%APPDATA%\nod-windows10-community`. No personal drive is embedded when the build path options are absent.
 
-The app version stays `0.10.9`; the default community revision is `0.10.9-win10.1`. The package and release metadata retain the upstream version and repository, the source commit, and the modified Windows 10 markers. Runtime filenames and the upstream runtime tag remain compatible with the matching runtime archive. The engine includes the upstream LICENSE, NOTICE and component licenses.
+The app version stays `0.10.9`; the default community revision is `0.10.9-win10.2`. The package and release metadata retain the upstream version and repository, the source commit, and the modified Windows 10 markers. Runtime filenames and the upstream runtime tag remain compatible with the matching runtime archive. The engine includes the upstream LICENSE, NOTICE and component licenses.
 
 The build does not embed `NOD_TRACES_TOKEN` or an official-release marker, even if those environment values were inherited. `NOD_RELEASE_BUILD=true` requests artifact signing only. A custom update source is included only when `NOD_DESKTOP_UPDATE_SOURCE_URL` is explicitly supplied as a credential-free HTTPS URL.
 
@@ -69,7 +71,7 @@ Set these options before building when this PC should keep its existing profile 
 ```powershell
 $env:NOD_WINDOWS_INSTALL_DIR = 'F:\Nod\app-community'
 $env:NOD_WINDOWS_DATA_ROOT = 'F:\Nod\data'
-$env:NOD_WINDOWS_COMMUNITY_VERSION = '0.10.9-win10.1'
+$env:NOD_WINDOWS_COMMUNITY_VERSION = '0.10.9-win10.2'
 pnpm run desktop:windows:build
 ```
 

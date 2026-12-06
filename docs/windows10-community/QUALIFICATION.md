@@ -1,6 +1,6 @@
 # Qualification : Nod Windows 10 Community
 
-**Le candidat `0.10.9-win10.1` n’est pas encore qualifié pour une utilisation complète sous Windows 10.** Les contrôles source et les fixtures ci-dessous ont réussi. L’installation réelle, le démarrage WSL et les fonctions avec comptes externes restent à valider.
+**Le candidat `0.10.9-win10.1` n’est pas encore qualifié pour une utilisation complète sous Windows 10.** Les contrôles source et les fixtures ci-dessous ont réussi. L’installation silencieuse et ses fichiers ont été vérifiés. L’ouverture native, le démarrage WSL et les fonctions avec comptes externes restent à valider.
 
 État documentaire au **6 décembre 2026**. Base upstream : [Nod `nod-v0.10.9`](https://github.com/n8n-io/nod/tree/nod-v0.10.9), commit `3f8fcd767b60b8e60f6247f053eb1b2dbf6b85fd`. La cible est Windows 10 22H2 x64, build 19045 ou plus récent. Une cible déclarée n’est pas une compatibilité démontrée.
 
@@ -34,7 +34,7 @@ Sources des contrôles : [fixtures desktop](../../desktop/test/settings.test.mjs
 
 ## Ce paquet est reconditionné, pas entièrement reconstruit
 
-Le code serveur et les interfaces du candidat ont été construits depuis les sources. Le paquet Windows réel en préparation réutilise aussi la distribution officielle `0.10.9` et applique les changements communautaires. La production de l’installateur réel reste à vérifier séparément des compilations NSIS factices.
+Le code serveur et les interfaces du candidat ont été construits depuis les sources. Le paquet Windows communautaire a été généré à partir de la distribution officielle `0.10.9` et des changements communautaires. L’installeur réel a été compilé, puis exécuté silencieusement avec un code de sortie nul. Les métadonnées, les fichiers de démarrage et d’interface, la déclaration de désinstallation et l’empreinte du runtime installé ont été vérifiés. Ces contrôles ne prouvent pas l’ouverture de la fenêtre ou du runtime WSL.
 
 La comparaison a confirmé la version upstream, le runtime associé et les versions déclarées des dépendances de production. Douze fichiers backend sélectionnés, dont composition, confiance, coûts et mémoire, sont identiques au payload officiel. Cette sélection ne couvre pas chaque fichier ou composant.
 
@@ -44,7 +44,7 @@ Une construction intégrale reproductible devra reconstruire les composants requ
 
 ## Installation réelle et WSL : résultat encore ouvert
 
-Aucune installation ou désinstallation réelle de ce candidat n’a été qualifiée. Le démarrage de la machine virtuelle WSL n’a pas abouti dans l’environnement de qualification. La cause technique reste ouverte ; les correctifs de diagnostic ne prouvent pas sa résolution.
+L’installation silencieuse et ses fichiers ont été vérifiés. La désinstallation et le fonctionnement après ouverture restent non qualifiés. Le démarrage de la machine virtuelle WSL n’a pas abouti dans l’environnement de qualification. La cause technique reste ouverte ; les correctifs de diagnostic ne prouvent pas sa résolution.
 
 Le runtime local exige WSL 2, la virtualisation matérielle et des ressources disponibles. Une installation réussie, une fenêtre visible ou une réponse de chat ne valide pas le workspace et son navigateur. Il faut tester chaque étape après un démarrage à froid et une fermeture complète.
 
@@ -56,7 +56,7 @@ Les statuts concernent uniquement les preuves obtenues pour ce candidat. **Aucun
 
 | Famille                                                | Preuve obtenue                                                                        | Qualification réelle restante                                                                                                               |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Installation, démarrage, récupération                  | Fixtures renderer, erreurs et packaging validées.                                     | Installation NSIS, ouverture native, démarrage à froid, reprise et désinstallation.                                                         |
+| Installation, démarrage, récupération                  | Fixtures renderer, erreurs et packaging validées ; installation silencieuse vérifiée. | Ouverture native, démarrage à froid, reprise et désinstallation.                                                                            |
 | Identité, profil, temporaires et mises à jour          | Fixtures de séparation et politique communautaire validées.                           | Menu Démarrer, droits, coexistence, espace disque, protocole `nod://` et conservation réelle des données.                                   |
 | Runtime WSL, PostgreSQL et composants natifs           | Composants officiels comparés ; classification des délais testée en fixture.          | Création et lancement WSL, base réelle isolée, redémarrage, persistance, nettoyage et arrêt.                                                |
 | Chat, interruptions et tâches longues                  | Code serveur et UI construits.                                                        | Réponse d’un modèle, Stop, reprise, files de tâches, assistants auxiliaires et résistance aux coupures.                                     |

@@ -4461,6 +4461,7 @@ test('runtime command results are bounded by an explicit limit instead of trunca
 
 test('stopping a runtime command reports cancellation and timeouts', async () => {
   const { execute } = await import('../runtime/index.mjs');
+  const { runWsl } = await import('../runtime/windows.mjs');
   const { startupErrorFacts } = await import('../../src/shared/startup-feedback-facts.mjs');
   await assert.rejects(
     execute(process.execPath, ['-e', 'setTimeout(() => {}, 60_000)'], {
@@ -4476,6 +4477,39 @@ test('stopping a runtime command reports cancellation and timeouts', async () =>
       return true;
     },
   );
+  await assert.rejects(
+    runWsl(process.execPath, ['-e', 'setTimeout(() => {}, 60_000)'], { timeout: 200 }, 'probe'),
+    (error) => {
+      assert.equal(error.name, 'TimeoutError');
+      assert.equal(error.code, undefined);
+      assert.doesNotMatch(error.message, /Install WSL/);
+      return true;
+    },
+  );
+  for (const [wslCode, prerequisite] of [
+    ['ERROR_TIMEOUT', false],
+    ['HCS_E_SERVICE_NOT_AVAILABLE', true],
+  ]) {
+    await assert.rejects(
+      runWsl(
+        process.execPath,
+        [
+          '-e',
+          `process.stderr.write('Error code: Wsl/Service/CreateVm/${wslCode}'); process.exit(1)`,
+        ],
+        {},
+        'probe',
+      ),
+      (error) => {
+        assert.equal(error.wslCode, wslCode);
+        assert.equal(error.exitCode, 1);
+        assert.equal(error.code, prerequisite ? 'NOD_WSL_REQUIRED' : undefined);
+        assert.match(error.message, new RegExp(wslCode));
+        assert.equal(error.message.includes('Install WSL'), prerequisite);
+        return true;
+      },
+    );
+  }
   await assert.rejects(execute(join(tmpdir(), 'nod-synthetic-missing-program'), []), (error) => {
     assert.equal(error.code, undefined);
     assert.equal(startupErrorFacts(error).errno, 'ENOENT');
@@ -5084,7 +5118,13 @@ process.exit(code);
     );
     await rm(configPath);
     let failedPath;
-    for (const code of ['ERROR_FILE_EXISTS', 'E_ACCESSDENIED', '0x80072747', '0x800705b4']) {
+    for (const code of [
+      'ERROR_FILE_EXISTS',
+      'E_ACCESSDENIED',
+      '0x80072747',
+      '0x800705b4',
+      'ERROR_TIMEOUT',
+    ]) {
       await wsl({ ready: [], registered: [], broken: code });
       await assert.rejects(prepare(elsewhere), (error) => {
         assert.equal(error.code, undefined);

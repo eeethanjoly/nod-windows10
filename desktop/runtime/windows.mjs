@@ -97,9 +97,10 @@ const unrepairableWslCodes = new Set([
   'WSL_E_IMPORT_FAILED',
   '0x80072747',
   '0x800705b4',
+  'ERROR_TIMEOUT',
 ]);
 
-async function runWsl(wsl, args, options, source = 'host') {
+export async function runWsl(wsl, args, options, source = 'host') {
   try {
     return await execute(wsl, args, options);
   } catch (error) {
@@ -107,6 +108,7 @@ async function runWsl(wsl, args, options, source = 'host') {
     const wslCode = startupWslCode(error.details?.match(/\bWsl\/(?:\w+\/)*(\w+)\b/)?.[1]);
     if (wslCode) error.wslCode = wslCode;
     if (
+      error.name === 'TimeoutError' ||
       unrepairableWslCodes.has(wslCode) ||
       (source === 'guest'
         ? error.exitCode !== 4294967295
@@ -321,7 +323,7 @@ async function prepareWindows(options, onComputerStart, progress) {
   const hostEnvironment = windowsEnvironment();
   const wsl = join(hostEnvironment.SYSTEMROOT, 'System32/wsl.exe');
   const host = (args, extra) => runWsl(wsl, args, { env: hostEnvironment, signal, ...extra });
-  await runWsl(wsl, ['--status'], { env: hostEnvironment, signal, timeout: 15_000 }, 'probe');
+  await runWsl(wsl, ['--status'], { env: hostEnvironment, signal, timeout: 60_000 }, 'probe');
   progress.step = 'profile';
   await protectWindowsProfile(dataRoot, resourcesPath);
   progress.step = 'assets';

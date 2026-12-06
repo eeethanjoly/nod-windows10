@@ -1,13 +1,13 @@
 import { copyEngineSource } from './engine-source.mjs';
 import { cp, mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { packager } from '@electron/packager';
 import { assetHash } from '../runtime/assets.mjs';
 import { copyBundleSource, copyEngineDependencies } from './engine-dependencies.mjs';
 import { buildDesktopUI } from './build-ui.mjs';
 import { copyPostgres } from './postgres-binaries.mjs';
-import { copyAgentDesktop, desktopBuildOptions, hardenElectron, run } from './release-tools.mjs';
+import { copyAgentDesktop, hardenElectron, run } from './release-tools.mjs';
 import { signWindowsFiles, windowsCodeFiles } from './windows-signing.mjs';
 
 if (process.platform !== 'win32' || process.arch !== 'x64')
@@ -25,7 +25,25 @@ const electronChecksums = JSON.parse(
   await readFile(join(root, 'desktop/node_modules/electron/checksums.json')),
 );
 const signed = process.env.NOD_RELEASE_BUILD === 'true';
-const buildOptions = desktopBuildOptions();
+const communityId = 'nod-windows10-community';
+const productName = 'Nod Windows 10 Community';
+function localPath(name) {
+  const value = process.env[name];
+  if (value === undefined) return undefined;
+  if (!isAbsolute(value) || /[$"\u0000-\u001f]/.test(value))
+    throw new Error(
+      name + ' must be an absolute Windows path without $, quotes or control characters.',
+    );
+  return resolve(value);
+}
+const installDir = localPath('NOD_WINDOWS_INSTALL_DIR');
+const dataRoot = localPath('NOD_WINDOWS_DATA_ROOT');
+const contains = (parent, child) => {
+  const path = relative(parent, child);
+  return path === '' || (path !== '..' && !path.startsWith('..\\') && !isAbsolute(path));
+};
+if (installDir && dataRoot && (contains(installDir, dataRoot) || contains(dataRoot, installDir)))
+  throw new Error('The Windows installation and data directories must be separate.');
 const updateSourceUrl = process.env.NOD_DESKTOP_UPDATE_SOURCE_URL;
 if (
   updateSourceUrl &&
@@ -92,6 +110,16 @@ console.log('Windows transport built.');
 configuration.version = process.env.NOD_DESKTOP_VERSION || configuration.version;
 if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(configuration.version))
   throw new Error('The Windows release version is invalid.');
+const communityVersion =
+  process.env.NOD_WINDOWS_COMMUNITY_VERSION || `${configuration.version}-win10.1`;
+if (
+  !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)-win10\.(0|[1-9]\d*)$/.test(communityVersion) ||
+  !communityVersion.startsWith(`${configuration.version}-win10.`)
+)
+  throw new Error('The community version must match the app version and end with -win10.N.');
+configuration.name = communityId;
+configuration.productName = productName;
+configuration.description = 'Community Windows 10 build of Nod from n8n-io/nod';
 manifest.releaseTag = `nod-v${configuration.version}`;
 const electronVersion = configuration.devDependencies.electron;
 configuration.nodBuild = {
@@ -99,7 +127,14 @@ configuration.nodBuild = {
   builtAt: new Date().toISOString(),
   platform: 'win32-x64',
   ...(updateSourceUrl ? { updateSourceUrl } : {}),
-  ...buildOptions,
+  id: communityId,
+  productName,
+  communityVersion,
+  upstreamVersion: configuration.version,
+  upstreamRepository: 'n8n-io/nod',
+  modified: true,
+  windows10: true,
+  ...(dataRoot ? { dataRoot } : {}),
 };
 delete configuration.devDependencies;
 delete configuration.scripts;
@@ -114,7 +149,12 @@ const [application] = await packager({
   download: { checksums: electronChecksums },
   platform: 'win32',
   arch: 'x64',
-  win32metadata: { CompanyName: 'n8n GmbH', ProductName: 'Nod', FileDescription: 'Nod' },
+  appCopyright: 'Copyright 2026 n8n GmbH and Nod contributors',
+  win32metadata: {
+    CompanyName: 'Nod Windows 10 Community contributors',
+    ProductName: productName,
+    FileDescription: productName,
+  },
   icon: join(root, 'desktop/assets/nod.ico'),
   asar: false,
   prune: false,
@@ -143,6 +183,9 @@ await run(
     `/DAPP_DIR=${application}`,
     `/DOUTPUT=${installer}`,
     `/DVERSION=${configuration.version}`,
+    `/DCOMMUNITY_VERSION=${communityVersion}`,
+    ...(installDir ? [`/DDEFAULT_INSTALL_DIR=${installDir}`] : []),
+    ...(dataRoot ? [`/DDATA_ROOT=${dataRoot}`] : []),
     `/DICON=${join(root, 'desktop/assets/nod.ico')}`,
     ...(signed
       ? [
@@ -167,6 +210,13 @@ await writeFile(
   JSON.stringify(
     {
       version: configuration.version,
+      id: communityId,
+      productName,
+      communityVersion,
+      upstreamVersion: configuration.version,
+      upstreamRepository: 'n8n-io/nod',
+      modified: true,
+      windows10: true,
       source: configuration.nodBuild.source,
       platform: 'win32-x64',
       ...(updateSourceUrl ? { updateSourceUrl } : {}),

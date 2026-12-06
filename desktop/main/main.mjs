@@ -36,7 +36,7 @@ import {
   writeFile,
 } from 'node:fs/promises';
 import { createServer } from 'node:net';
-import { homedir, uptime } from 'node:os';
+import { homedir, release, uptime } from 'node:os';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
@@ -133,20 +133,52 @@ const rendererSecurity = {
   webviewTag: false,
   devTools: !app.isPackaged,
 };
-const testInstall =
-  app.isPackaged &&
-  JSON.parse(await readFile(join(desktopRoot, 'package.json'), 'utf8')).nodBuild?.testProfile ===
-    true;
-const appName = testInstall ? 'nod Setup Test' : 'Nod';
+const desktopBuild = app.isPackaged
+  ? JSON.parse(await readFile(join(desktopRoot, 'package.json'), 'utf8')).nodBuild
+  : undefined;
+const testInstall = desktopBuild?.testProfile === true;
+const communityBuild =
+  process.platform === 'win32' &&
+  desktopBuild?.modified === true &&
+  desktopBuild.windows10 === true;
+const communityId = 'nod-windows10-community';
+const appName = testInstall
+  ? 'nod Setup Test'
+  : communityBuild
+    ? desktopBuild.productName || 'Nod Windows 10 Community'
+    : 'Nod';
 app.setName(process.platform === 'darwin' && app.isPackaged && !testInstall ? 'nod' : appName);
 if (process.platform === 'win32') app.setAppUserModelId(process.execPath);
 const developmentDataRoot =
   !app.isPackaged || testInstall ? process.env.NOD_DESKTOP_USER_DATA : undefined;
 if (developmentDataRoot && !isAbsolute(developmentDataRoot))
   throw new Error('The development profile path must be absolute.');
+const localDataRoot = communityBuild
+  ? desktopBuild.dataRoot === undefined
+    ? join(app.getPath('appData'), communityId)
+    : desktopBuild.dataRoot
+  : undefined;
+if (
+  localDataRoot !== undefined &&
+  (typeof localDataRoot !== 'string' || !isAbsolute(localDataRoot))
+)
+  throw new Error('The Windows 10 profile path must be absolute.');
+if (localDataRoot) {
+  const root = developmentDataRoot || localDataRoot;
+  const temporary = join(root, 'temp');
+  const sessionData = root;
+  await mkdir(temporary, { recursive: true });
+  await mkdir(sessionData, { recursive: true });
+  process.env.TEMP = temporary;
+  process.env.TMP = temporary;
+  app.setPath('temp', temporary);
+  app.setPath('sessionData', sessionData);
+}
 app.setPath(
   'userData',
-  developmentDataRoot || join(app.getPath('appData'), testInstall ? 'nod Setup Test' : 'nod'),
+  developmentDataRoot ||
+    localDataRoot ||
+    join(app.getPath('appData'), testInstall ? 'nod Setup Test' : 'nod'),
 );
 const profileRoot = join(app.getPath('userData'), 'profiles', 'local');
 const agentDesktop = app.isPackaged
@@ -202,7 +234,9 @@ const freshLocalProfile = await stat(profileRoot).then(
 );
 const resumePath = join(profileRoot, 'update-resume.json');
 const resumeRead = readFile(resumePath, 'utf8').catch(() => undefined);
-const windowsUpdates = join(process.env.LOCALAPPDATA || app.getPath('temp'), 'nod', 'updates');
+const windowsUpdates = communityBuild
+  ? join(app.getPath('userData'), 'updates')
+  : join(process.env.LOCALAPPDATA || app.getPath('temp'), 'nod', 'updates');
 const settings = createSettingsStore(
   join(profileRoot, 'settings.json'),
   process.platform === 'darwin' && app.isPackaged && !testInstall
@@ -244,6 +278,7 @@ function deferAppOpening() {
 }
 let setupWindow;
 let setupWindowLoaded;
+let setupWindowFailure;
 let engineWindow;
 let engineFocusRequested = false;
 let resumeWindow;
@@ -1297,18 +1332,55 @@ function protectWindow(window, origin) {
 }
 
 function waitForRenderer(window, present, failed) {
-  const timeout = setTimeout(failed, 30_000);
+  let loaded = false;
+  const cleanup = () => {
+    clearTimeout(timeout);
+    window.webContents.removeListener('did-finish-load', finished);
+    window.webContents.removeListener('did-fail-load', navigationFailed);
+    window.webContents.removeListener('preload-error', preloadFailed);
+    window.webContents.removeListener('render-process-gone', rendererStopped);
+  };
+  const fail = (error) => {
+    if (!pendingRenderers.has(window)) return;
+    cleanup();
+    failed(error);
+  };
+  const finished = () => {
+    loaded = true;
+  };
+  const navigationFailed = (_event, code, description, _url, mainFrame) => {
+    if (mainFrame !== false && code !== -3)
+      fail(new Error(`Window navigation failed (${code}: ${description}).`));
+  };
+  const preloadFailed = (_event, _path, error) =>
+    fail(new Error(`Window preload failed. ${error?.message || 'Unknown preload error.'}`));
+  const rendererStopped = (_event, details) =>
+    fail(new Error(`Window renderer stopped (${details.reason}, code ${details.exitCode}).`));
+  const timeout = setTimeout(
+    () =>
+      fail(
+        new Error(
+          loaded
+            ? 'The window loaded, but its startup script did not report readiness within 30 seconds.'
+            : 'The window did not finish loading within 30 seconds.',
+        ),
+      ),
+    30_000,
+  );
   timeout.unref?.();
   pendingRenderers.set(window, () => {
-    clearTimeout(timeout);
+    cleanup();
     present();
   });
+  window.webContents.on('did-finish-load', finished);
+  window.webContents.on('did-fail-load', navigationFailed);
+  window.webContents.on('preload-error', preloadFailed);
+  window.webContents.on('render-process-gone', rendererStopped);
   window.once('closed', () => {
-    clearTimeout(timeout);
+    cleanup();
     pendingRenderers.delete(window);
   });
 }
-
 function openingBounds(bounds) {
   const area = (
     bounds.x === undefined ? screen.getPrimaryDisplay() : screen.getDisplayMatching(bounds)
@@ -1353,6 +1425,7 @@ function showSettings(section = 'general', loading = false) {
   const resumed = resumeWindow;
   resumeWindow = undefined;
   const bounds = openingBounds(resumed?.bounds ?? { width: 1200, height: 860 });
+  setupWindowFailure = undefined;
   setupWindow = new BrowserWindow({
     show: false,
     ...bounds,
@@ -1375,16 +1448,34 @@ function showSettings(section = 'general', loading = false) {
   const ready = new Promise((resolve) => {
     presented = resolve;
   });
-  const failed = () => {
+  const failed = (cause) => {
     if (quitting || window.isDestroyed() || !pendingRenderers.has(window)) return;
+    const reason =
+      typeof cause?.message === 'string'
+        ? cause.message
+        : 'The setup window closed before it was ready.';
+    setupWindowFailure = Object.assign(
+      new Error(`Nod could not open setup. ${reason}`, { cause }),
+      {
+        code: 'NOD_SETUP_RENDERER_FAILED',
+      },
+    );
     window.destroy();
-    update({ windowError: 'Nod could not open setup. Try again.' });
-    void dialog.showMessageBox({
-      type: 'error',
-      message: 'Nod could not open setup.',
-      detail: 'Close and reopen Nod to try again. Your progress is saved.',
-      buttons: ['OK'],
-    });
+    update({ windowError: bounded(setupWindowFailure.message) });
+    void writeDiagnostic(startupErrorDetails(setupWindowFailure)).catch(() => {});
+    void dialog
+      .showMessageBox({
+        type: 'error',
+        message: 'Nod could not open setup.',
+        detail: `${bounded(reason)} Your progress is saved. Reopen the window to try again.`,
+        buttons: ['Close', 'Reopen window'],
+        defaultId: 1,
+        cancelId: 0,
+      })
+      .then(({ response }) => {
+        if (response === 1 && !quitting) void showSettings(section, true);
+      })
+      .catch(() => {});
   };
   waitForRenderer(
     window,
@@ -2877,6 +2968,18 @@ function refreshUpdateMenu() {
   publishUpdateStatus();
 }
 
+function createAppUpdater(options) {
+  const community = desktopBuild?.modified === true && desktopBuild.windows10 === true;
+  if (process.platform === 'win32' && (community || Number(release().split('.')[2]) < 22000))
+    return createNoticeUpdater({
+      source: options.source,
+      currentVersion: options.currentVersion,
+      instructions:
+        'Install a matching Windows 10 build of the newer Nod release, preserving this community adaptation. Official installers do not include these modifications.',
+      onStatus: options.onStatus,
+    });
+  return createDesktopUpdater(options);
+}
 async function checkForUpdates(
   manual = true,
   restartReady = false,
@@ -2948,7 +3051,7 @@ async function checkForUpdates(
             await dialog.showMessageBox({ message: 'Nod is up to date.', buttons: ['OK'] });
           return;
         }
-        if (candidate.command) {
+        if (candidate.command || candidate.instructions) {
           await announcePackageUpdate(candidate);
           return;
         }
@@ -3014,13 +3117,13 @@ async function announcePackageUpdate(candidate) {
   if (updateRequestedManually) {
     const { response } = await dialog.showMessageBox({
       message: `Nod ${candidate.version} is available.`,
-      detail: `Update Nod from a terminal:\n\n${candidate.command}`,
-      buttons: ['Copy command', 'OK'],
-      defaultId: 1,
-      cancelId: 1,
+      detail: candidate.instructions || `Update Nod from a terminal:\n\n${candidate.command}`,
+      buttons: candidate.command ? ['Copy command', 'OK'] : ['OK'],
+      defaultId: candidate.command ? 1 : 0,
+      cancelId: candidate.command ? 1 : 0,
       noLink: true,
     });
-    if (response === 0) clipboard.writeText(candidate.command);
+    if (response === 0 && candidate.command) clipboard.writeText(candidate.command);
     return;
   }
   if (candidate.version === (await settings.announcedPackageVersion())) return;
@@ -3037,11 +3140,13 @@ async function notifyUpdate(candidate) {
   if (quietTime || !notifications || quitting || focusedEngineWindow()) return 'quiet';
   const notification = new Notification({
     silent: !preferences.notificationSound,
-    title: `Nod ${candidate.version} is ${candidate.command ? 'available' : 'ready'}`,
+    title: `Nod ${candidate.version} is ${candidate.command || candidate.instructions ? 'available' : 'ready'}`,
     icon: notificationIcon,
-    body: candidate.command
-      ? `Run ${candidate.command} in a terminal.`
-      : 'Restart Nod to use the new version.',
+    body:
+      candidate.instructions ||
+      (candidate.command
+        ? `Run ${candidate.command} in a terminal.`
+        : 'Restart Nod to use the new version.'),
   });
   displayedNotifications.add(notification);
   notification.on('show', () => {
@@ -3055,7 +3160,7 @@ async function notifyUpdate(candidate) {
   });
   notification.on('click', () => {
     if (quitting) return;
-    if (candidate.command) {
+    if (candidate.command || candidate.instructions) {
       const current = checkingUpdates;
       void (current
         ? current.then(
@@ -3351,7 +3456,12 @@ async function startEngine({ database, signal }) {
   if (startup && pendingRenderers.has(startup)) await setupWindowLoaded;
   if (quitting || signal.aborted) throw new Error('Nod is closing.');
   if (startup?.isDestroyed() || status.windowError)
-    throw new Error('Nod could not open setup. Reopen the window, then try again.');
+    throw (
+      setupWindowFailure ||
+      new Error(
+        status.windowError || 'Nod could not open setup. Reopen the window, then try again.',
+      )
+    );
   const port = await availablePort(resumePort).catch(() => availablePort());
   if (quitting || signal.aborted) throw new Error('Nod is closing.');
   engineBound = false;
@@ -3375,8 +3485,11 @@ async function startEngine({ database, signal }) {
   );
   const containers = computerNames(profileRoot);
   const { nodBuild } = JSON.parse(await readFile(join(desktopRoot, 'package.json'), 'utf8'));
-  const tracesToken =
-    typeof nodBuild?.tracesToken === 'string' ? nodBuild.tracesToken : process.env.NOD_TRACES_TOKEN;
+  const tracesToken = communityBuild
+    ? process.env.NOD_TRACES_TOKEN
+    : typeof nodBuild?.tracesToken === 'string'
+      ? nodBuild.tracesToken
+      : process.env.NOD_TRACES_TOKEN;
   if (tracesToken) knownSecrets.add(tracesToken);
   const analytics = await analyticsConfiguration().catch(() => ({ enabled: false }));
   const build = buildIdentity(nodBuild);
@@ -3796,7 +3909,7 @@ else {
           sourceUrl: nodBuild?.updateSourceUrl,
           fetch: chromiumFetch,
         });
-        updates = createDesktopUpdater({
+        updates = createAppUpdater({
           source: updateSource,
           currentVersion: app.getVersion(),
           native: windows ? undefined : autoUpdater,
@@ -3850,7 +3963,11 @@ else {
                 if (Number.isFinite(progress)) report('downloading', progress);
               },
             });
-            void updateEvent('download-finished', { version, target: 'runtime', verified: true });
+            void updateEvent('download-finished', {
+              version,
+              target: 'runtime',
+              verified: true,
+            });
             report('preparing');
             if (!computerState?.environment || closingEngine) pendingPreload = assets;
             else await preloadUpdateImages(assets, signal);

@@ -533,7 +533,13 @@ export function createDesktopUpdater({
   };
 }
 
-export function createNoticeUpdater({ source, currentVersion, command, onStatus = () => {} }) {
+export function createNoticeUpdater({
+  source,
+  currentVersion,
+  command,
+  instructions,
+  onStatus = () => {},
+}) {
   const controller = new AbortController();
   let checking;
   let disposed = false;
@@ -544,14 +550,22 @@ export function createNoticeUpdater({ source, currentVersion, command, onStatus 
       if (!checking) onStatus('checking');
       checking ??= source
         .latest(currentVersion, controller.signal)
-        .then((candidate) => candidate && { ...candidate, command })
+        .then(
+          (candidate) =>
+            candidate && {
+              ...candidate,
+              ...(command ? { command } : {}),
+              ...(instructions ? { instructions } : {}),
+            },
+        )
         .finally(() => {
           checking = undefined;
           onStatus('idle');
         });
       return checking;
     },
-    restart: () => Promise.reject(new Error(`Update Nod with your package manager: ${command}`)),
+    restart: () =>
+      Promise.reject(new Error(instructions || `Update Nod with your package manager: ${command}`)),
     dispose() {
       disposed = true;
       controller.abort();

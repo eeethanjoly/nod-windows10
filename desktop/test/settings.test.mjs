@@ -25,7 +25,7 @@ import { EventEmitter } from 'node:events';
 import { execFile } from 'node:child_process';
 import { createServer as createHttpsServer } from 'node:https';
 import { createServer } from 'node:net';
-import { homedir, tmpdir } from 'node:os';
+import { homedir, release, tmpdir } from 'node:os';
 import { basename, dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { getCACertificates, setDefaultCACertificates } from 'node:tls';
@@ -585,6 +585,7 @@ async function runningDesktop(
     appendDiagnostic = appendFile,
     environment = {},
     platform = process.platform === 'win32' ? 'win32' : 'darwin',
+    osRelease = release(),
     packaged = false,
     resourcesPath,
     existingProfileRoot = false,
@@ -687,6 +688,8 @@ async function runningDesktop(
     Buffer,
     trustSystemCertificates: trustCertificates,
     createStartupFeedbackClient,
+    createNoticeUpdater,
+    createDesktopUpdater,
     environmentSecrets,
     createLiteralMasker,
     startupStatusFacts,
@@ -786,6 +789,7 @@ async function runningDesktop(
     fileURLToPath,
     pathToFileURL,
     homedir,
+    release: () => osRelease,
     uptime: () => 7200,
     mkdir,
     appendFile: appendDiagnostic,
@@ -1120,6 +1124,8 @@ async function runningDesktop(
     ${source.slice(source.indexOf("      ipcMain.handle('nod:chat-read:get'"), source.indexOf("      ipcMain.handle('nod:external'"))}
     ${source.slice(source.indexOf("      ipcMain.handle('nod:external'"), source.indexOf('      try {', source.indexOf("      ipcMain.handle('nod:external'")))}
     globalThis.running = {
+      createAppUpdater,
+      windowsUpdates,
       prepare,
       startRemote,
       checkRemoteConnection,
@@ -1191,6 +1197,8 @@ async function runningDesktop(
     restartMenu,
     willQuit: (event) => appEvents.emit('will-quit', event),
     appSessions,
+    paths,
+    environment: context.process.env,
     headers: (details) => new Promise((resolve) => requestHeaders(details, resolve)),
     checkPermission: (...args) => permissionCheck?.(...args) ?? true,
     requestPermission: (sender, permission, details) =>
@@ -3158,7 +3166,13 @@ test('native windows wait for owned renderer readiness before replacing startup'
 });
 
 test('a missing native setup renderer offers explicit recovery without hidden key access or automatic retry', async (t) => {
-  for (const failure of ['timeout', 'load-failure']) {
+  for (const failure of [
+    'timeout',
+    'load-failure',
+    'preload-failure',
+    'renderer-crash',
+    'navigation-failure',
+  ]) {
     await t.test(failure, async (t) => {
       const prompts = [];
       const loaded = deferred();
@@ -3188,7 +3202,7 @@ test('a missing native setup renderer offers explicit recovery without hidden ke
           },
         },
       );
-      if (failure === 'load-failure')
+      if (failure !== 'timeout')
         await f.storage.store.save({ welcome: { usageData: false, continued: true } });
       const environment = f.storage.store.environment;
       f.storage.store.environment = () => {
@@ -3210,9 +3224,42 @@ test('a missing native setup renderer offers explicit recovery without hidden ke
           loaded.resolve();
           t.mock.timers.tick(30_000);
         } else {
-          loaded.reject(new Error('Synthetic setup page failure'));
+          if (failure === 'preload-failure')
+            window.webContents.emit(
+              'preload-error',
+              {},
+              'synthetic-preload.cjs',
+              new Error('Synthetic preload failure'),
+            );
+          else if (failure === 'renderer-crash')
+            window.webContents.emit(
+              'render-process-gone',
+              {},
+              { reason: 'launch-failed', exitCode: 23 },
+            );
+          else if (failure === 'navigation-failure')
+            window.webContents.emit(
+              'did-fail-load',
+              {},
+              -2,
+              'ERR_FAILED',
+              'nod-setup://app/index.html',
+              true,
+            );
+          else loaded.reject(new Error('Synthetic setup page failure'));
           await new Promise(setImmediate);
           assert.equal(prompts.length, 1);
+          assert.match(
+            prompts[0].detail,
+            failure === 'preload-failure'
+              ? /Synthetic preload failure/
+              : failure === 'renderer-crash'
+                ? /launch-failed.*23/
+                : failure === 'navigation-failure'
+                  ? /ERR_FAILED/
+                  : /Synthetic setup page failure/,
+          );
+          loaded.resolve();
         }
         await launched;
         await f.settle();
@@ -8048,6 +8095,135 @@ test('RPM updates read their own release manifest and carry no commit', async ()
   assert.equal(await rpm.latest('0.5.2'), undefined);
   manifest.rpm.file = 'other.rpm';
   await assert.rejects(rpm.latest('0.5.0'), /metadata is incompatible/);
+});
+
+test('a Windows 10 update notice checks newer versions, explains the required build and cannot install an official update', async (t) => {
+  const instructions = 'Install a matching Windows 10 build of the newer Nod release.';
+  let checks = 0;
+  const updater = createNoticeUpdater({
+    source: {
+      latest: async (version) => {
+        assert.equal(version, '0.10.8');
+        checks++;
+        return { version: '0.10.9', source: 'a'.repeat(40) };
+      },
+    },
+    currentVersion: '0.10.8',
+    instructions,
+  });
+  t.after(() => updater.dispose());
+  const prompts = [];
+  const f = await runningDesktop(t, () => assert.fail('No engine request is needed.'), {
+    prompt: (options) => {
+      prompts.push(options);
+      return { response: 0 };
+    },
+    startWindowsInstall: () => assert.fail('No official installer may start.'),
+  });
+  await f.checkUpdates(updater);
+  assert.equal(checks, 1);
+  assert.match(prompts[0].message, /0\.10\.9 is available/);
+  assert.equal(prompts[0].detail, instructions);
+  assert.deepEqual([...prompts[0].buttons], ['OK']);
+  assert.deepEqual(f.clipboardText, []);
+  assert.equal(updater.ready, undefined);
+  assert.equal(f.restartMenu.enabled, false);
+  await assert.rejects(updater.restart(), /matching Windows 10 build/);
+});
+
+test('a marked Windows 10 package on Windows 11 cannot stage an upstream replacement', async (t) => {
+  const folder = await mkdtemp(join(tmpdir(), 'nod-community-update-'));
+  t.after(() => rm(folder, { recursive: true, force: true }));
+  const f = await runningDesktop(t, () => assert.fail('No engine request is needed.'), {
+    packaged: true,
+    platform: 'win32',
+    osRelease: '10.0.22631',
+    initialState: 'fresh',
+    buildMetadata: { modified: true, windows10: true, dataRoot: folder },
+  });
+  const updater = f.createAppUpdater({
+    source: { latest: async () => ({ version: '0.10.10', source: 'a'.repeat(40) }) },
+    currentVersion: '0.10.9',
+    prepareRuntime: async () =>
+      assert.fail('A community build must not stage the upstream installer.'),
+  });
+  try {
+    const candidate = await updater.check();
+    assert.equal(candidate.version, '0.10.10');
+    assert.match(candidate.instructions, /matching Windows 10 build/);
+    assert.equal(updater.ready, undefined);
+    await assert.rejects(updater.restart(), /Windows 10 build/);
+  } finally {
+    await updater.dispose();
+    await f.close();
+  }
+});
+test('community engines ignore embedded vendor trace tokens and accept an owner token', async (t) => {
+  for (const ownToken of [undefined, 'synthetic-owner-trace-token']) {
+    await t.test(ownToken ? 'owner configuration' : 'no vendor credential', async (t) => {
+      const f = await runningDesktop(t, async () => Response.json({ ok: true }), {
+        initialState: 'fresh',
+        allowStart: true,
+        packaged: true,
+        platform: 'win32',
+        buildMetadata: {
+          modified: true,
+          windows10: true,
+          tracesToken: 'synthetic-vendor-trace-token',
+        },
+        environment: ownToken ? { NOD_TRACES_TOKEN: ownToken } : {},
+      });
+      try {
+        await f.launch();
+        await f.prepare();
+        assert.equal(f.children.length, 1);
+        assert.equal(f.children[0].environment.NOD_TRACES_TOKEN, ownToken);
+      } finally {
+        await f.close();
+      }
+    });
+  }
+});
+test('only a marked modified Windows 10 package selects an absolute local profile', async (t) => {
+  const folder = await mkdtemp(join(tmpdir(), 'nod-win10-profile-'));
+  t.after(() => rm(folder, { recursive: true, force: true }));
+  for (const metadata of [
+    { modified: true, windows10: true, dataRoot: folder },
+    { modified: true, windows10: true },
+    { modified: false, windows10: true, dataRoot: folder },
+    { modified: true, dataRoot: folder },
+  ]) {
+    const f = await runningDesktop(t, () => assert.fail('No engine request is needed.'), {
+      packaged: true,
+      platform: 'win32',
+      buildMetadata: metadata,
+    });
+    if (metadata.modified && metadata.windows10) {
+      const expected =
+        metadata.dataRoot || join(dirname(f.storage.path), 'nod-windows10-community');
+      assert.equal(f.profileRoot, join(expected, 'profiles', 'local'));
+      assert.notEqual(f.profileRoot, join(dirname(f.storage.path), 'nod', 'profiles', 'local'));
+      assert.equal(f.paths.get('temp'), join(expected, 'temp'));
+      assert.equal(f.paths.get('sessionData'), expected);
+      assert.equal(f.windowsUpdates, join(expected, 'updates'));
+      assert.equal(f.environment.TEMP, join(expected, 'temp'));
+      assert.equal(f.environment.TMP, join(expected, 'temp'));
+      assert.ok((await stat(f.paths.get('sessionData'))).isDirectory());
+      assert.ok((await stat(f.paths.get('temp'))).isDirectory());
+    } else {
+      assert.equal(f.paths.has('temp'), false);
+      assert.equal(f.paths.has('sessionData'), false);
+      assert.notEqual(f.profileRoot, join(folder, 'profiles', 'local'));
+    }
+  }
+  await assert.rejects(
+    runningDesktop(t, () => assert.fail('No engine may start.'), {
+      packaged: true,
+      platform: 'win32',
+      buildMetadata: { modified: true, windows10: true, dataRoot: 'relative-profile' },
+    }),
+    /Windows 10 profile path must be absolute/,
+  );
 });
 
 test('the first automatic update check still notifies when saved notification preferences have not been applied in memory yet', async (t) => {

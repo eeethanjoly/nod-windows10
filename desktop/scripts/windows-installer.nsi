@@ -5,7 +5,7 @@ Unicode true
 !define COMMUNITY_APP_ID "nod-windows10-community"
 !define COMMUNITY_PRODUCT_NAME "Nod Windows 10 Community"
 !ifndef COMMUNITY_VERSION
-  !define COMMUNITY_VERSION "${VERSION}-win10.2"
+  !define COMMUNITY_VERSION "${VERSION}-win10.3"
 !endif
 !ifndef DEFAULT_INSTALL_DIR
   !define DEFAULT_INSTALL_DIR "$LOCALAPPDATA\Programs\Nod Windows 10 Community"

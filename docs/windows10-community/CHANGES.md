@@ -2,9 +2,19 @@
 
 L’application conserve la version upstream `0.10.9`. Le suffixe `win10.N` identifie une révision communautaire ; il ne signifie pas une nouvelle version officielle de n8n. Voir la [qualification et ses limites](QUALIFICATION.md).
 
-## 0.10.9-win10.2 — candidat source
+## 0.10.9-win10.3 — candidat de réparation du démarrage
 
-Ce candidat est préparé sur la branche `codex/nod-windows10-priority-run-status`. Il n’est pas encore installé ou publié. Les résultats ci-dessous concernent ses sources et ses environnements de test, pas une acceptation utilisateur de l’application installée.
+Le candidat source de la branche `codex/nod-windows10-startup-repair` corrige le nettoyage d’une fenêtre de démarrage déjà détruite. L’accès à `window.webContents` pendant ce nettoyage pouvait lever une exception et empêcher l’ouverture normale, même quand le service local répondait.
+
+Le nettoyage réutilise la référence du contenu capturée avant la destruction et devient idempotent. Le lot ciblé de transitions et de sécurité propriétaire a réussi ses quatorze entrées TAP, et deux cas natifs avec de vraies fenêtres BrowserWindow ont réussi. Ces contrôles ne qualifient ni un artefact, ni une installation, ni l’ouverture d’un profil normal de `win10.3`. Les essais isolés de `win10.2` restent des preuves historiques de cette révision.
+
+Une exécution globale de `settings.test.mjs` sous Windows n’a pas été entièrement verte : 365 entrées TAP, dont 305 réussites, 50 échecs, 9 annulations et 1 test ignoré. Un test relisait lui-même l’objet détruit ; sa référence d’événement a été corrigée et le lot ciblé de transitions et de sécurité propriétaire a ensuite réussi. Ce bilan global précède cette correction du test.
+
+Les autres sorties incluent des contraintes de fixtures sous Windows : création de liens symboliques refusée, OpenSSL ou outils POSIX absents, droits `powercfg` et délais de sous-processus. Six scénarios d’updater Darwin échouaient aussi sur la base `893d114` dans cet environnement (sept entrées TAP avec le parent). Ces résultats ne constituent pas une qualification globale sous Windows ni une qualification de macOS.
+
+## 0.10.9-win10.2 — fiabilité des résultats planifiés
+
+Cette révision a été préparée sur la branche `codex/nod-windows10-priority-run-status`, puis installée. Sept lots hors ligne et trois contrôles de nettoyage ont réussi dans un environnement isolé. L’ouverture du profil normal a toutefois révélé l’exception de fenêtre traitée par `win10.3`. Les résultats source ci-dessous ne constituent pas une acceptation utilisateur du profil normal.
 
 ### Résultats des lectures planifiées
 
@@ -44,4 +54,4 @@ Cette base adapte l’installation à Windows 10 22H2 x64, sépare l’identité
 
 L’installation silencieuse a été vérifiée. Un accueil natif a été chargé et affiché avec un profil synthétique. Sept lots hors ligne ont couvert composants natifs et codemode, PostgreSQL et persistance, WSL et conteneurs, workspace et fichiers Unicode, isolation, rendu Chromium et API locales ; les trois contrôles de nettoyage ont réussi. Ces lots partagent un même environnement.
 
-Ces essais ne prouvent pas le fonctionnement d’un profil existant, d’un modèle ou compte réel, des fonctions audio, de la coexistence ou de la désinstallation. Leur résultat n’est pas transféré automatiquement à un nouvel artefact `win10.2`. Le [guide Windows 10](../src/content/docs/windows/windows-10.md) explique la construction et le choix des dossiers.
+Ces essais ne prouvent pas le fonctionnement d’un profil existant, d’un modèle ou compte réel, des fonctions audio, de la coexistence ou de la désinstallation. Leur résultat n’est pas transféré automatiquement à l’artefact d’une révision suivante. Le [guide Windows 10](../src/content/docs/windows/windows-10.md) explique la construction et le choix des dossiers.

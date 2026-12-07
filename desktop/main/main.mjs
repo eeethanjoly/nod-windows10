@@ -1332,13 +1332,17 @@ function protectWindow(window, origin) {
 }
 
 function waitForRenderer(window, present, failed) {
+  const contents = window.webContents;
   let loaded = false;
+  let cleaned = false;
   const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
     clearTimeout(timeout);
-    window.webContents.removeListener('did-finish-load', finished);
-    window.webContents.removeListener('did-fail-load', navigationFailed);
-    window.webContents.removeListener('preload-error', preloadFailed);
-    window.webContents.removeListener('render-process-gone', rendererStopped);
+    contents.removeListener('did-finish-load', finished);
+    contents.removeListener('did-fail-load', navigationFailed);
+    contents.removeListener('preload-error', preloadFailed);
+    contents.removeListener('render-process-gone', rendererStopped);
   };
   const fail = (error) => {
     if (!pendingRenderers.has(window)) return;
@@ -1372,10 +1376,10 @@ function waitForRenderer(window, present, failed) {
     cleanup();
     present();
   });
-  window.webContents.on('did-finish-load', finished);
-  window.webContents.on('did-fail-load', navigationFailed);
-  window.webContents.on('preload-error', preloadFailed);
-  window.webContents.on('render-process-gone', rendererStopped);
+  contents.on('did-finish-load', finished);
+  contents.on('did-fail-load', navigationFailed);
+  contents.on('preload-error', preloadFailed);
+  contents.on('render-process-gone', rendererStopped);
   window.once('closed', () => {
     cleanup();
     pendingRenderers.delete(window);

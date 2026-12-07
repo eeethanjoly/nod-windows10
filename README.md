@@ -1,8 +1,8 @@
-> **Nod Windows 10 Community — experimental source candidate `0.10.9-win10.2`, based on Nod 0.10.9.**
+> **Nod Windows 10 Community — experimental source candidate `0.10.9-win10.3`, based on Nod 0.10.9.**
 >
 > Community adaptation targeting Windows 10 22H2 x64. Maintained independently of n8n; the upstream project does not support or endorse this edition. See the [Windows 10 installation and build guide](docs/src/content/docs/windows/windows-10.md), the [French feature and architecture reference](docs/reference-fr/00-lire-le-dossier.md), the [changes](docs/windows10-community/CHANGES.md), and the [qualification status](docs/windows10-community/QUALIFICATION.md).
 >
-> The `win10.2` source candidate adds scheduled-run reliability fixes and passes focused synthetic checks. It has not yet been installed. The `win10.1` base displayed a native welcome window in an isolated Windows 10 profile and passed offline runtime checks. Those results do not qualify a new package. Models, connected accounts, audio, existing-profile behavior, and normal-profile UI acceptance remain unqualified. The upstream presentation follows below.
+> The `win10.3` source candidate fixes cleanup of a destroyed startup window; focused unit and native Electron fixtures pass. The full Windows settings suite is not entirely green; its limits are listed in the qualification notes. This revision has not been installed or qualified as a package. Installed `win10.2` passed seven offline lots and three cleanup checks in isolation, while existing-profile launch exposed the failure addressed by `win10.3`. Models, connected accounts, audio, and normal-profile UI acceptance remain unqualified. The upstream presentation follows below.
 
 <p align="center">
   <a href="https://nod.n8n.io#gh-dark-mode-only"><img src="docs/src/assets/readme/hero-dark.webp" alt="n8n presents Nod: open source personal agent with its own computer" width="100%" /></a>

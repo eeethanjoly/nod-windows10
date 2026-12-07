@@ -1,10 +1,10 @@
 # Qualification : Nod Windows 10 Community
 
-**Le candidat source `0.10.9-win10.2` n’est pas encore installé.** Il ajoute une correction ciblée des résultats de lectures planifiées à la base `0.10.9-win10.1`. Ses contrôles source et ses scénarios synthétiques ont réussi ; ils ne qualifient pas un paquet installé ni une utilisation complète sous Windows 10.
+**Le candidat source `0.10.9-win10.3` n’est pas encore installé.** Il corrige une exception pendant le nettoyage d’une fenêtre de démarrage détruite. Le lot ciblé de transitions et de sécurité propriétaire (quatorze entrées TAP) et deux cas natifs Electron ont réussi ; la suite globale Windows n’est pas entièrement verte et aucun artefact ni parcours installé de `win10.3` n’est qualifié ici.
 
-La base `win10.1` a été installée silencieusement et a affiché un accueil natif dans un profil synthétique. Son runtime hors ligne a réussi sept lots de contrôles. Ces preuves historiques sont séparées ci-dessous : elles ne sont pas reportées comme essais de l’artefact `win10.2`. Les modèles, comptes externes, fonctions audio et parcours avec un profil existant restent à valider. Aucune acceptation utilisateur de l’interface normale n’est déduite des essais isolés.
+La révision `win10.2` a été installée et a réussi sept lots de runtime hors ligne ainsi que trois contrôles de nettoyage dans un environnement isolé. L’ouverture du profil normal a ensuite révélé l’exception de fermeture traitée par `win10.3`. Ces essais isolés ne qualifient donc ni le profil normal ni le nouvel artefact. Les modèles, comptes externes et fonctions audio restent non qualifiés.
 
-État documentaire au **6 décembre 2026**. Base upstream : [Nod `nod-v0.10.9`](https://github.com/n8n-io/nod/tree/nod-v0.10.9), commit `3f8fcd767b60b8e60f6247f053eb1b2dbf6b85fd`. La cible est Windows 10 22H2 x64, build 19045 ou plus récent. Une cible déclarée n’est pas une compatibilité démontrée.
+État documentaire au **7 décembre 2026**. Base upstream : [Nod `nod-v0.10.9`](https://github.com/n8n-io/nod/tree/nod-v0.10.9), commit `3f8fcd767b60b8e60f6247f053eb1b2dbf6b85fd`. La cible est Windows 10 22H2 x64, build 19045 ou plus récent. Une cible déclarée n’est pas une compatibilité démontrée.
 
 Cette édition communautaire est indépendante et n’est ni approuvée ni prise en charge par n8n. Le code upstream est sous [Apache-2.0](../../LICENSE), avec ses [mentions](../../NOTICE). Les composants embarqués et services tiers gardent leurs licences et conditions. La licence du code ne rend pas gratuits les modèles, services de connexion ou autres prestations.
 
@@ -18,9 +18,17 @@ Cette édition communautaire est indépendante et n’est ni approuvée ni prise
 | **Composants comparés** | Des versions, dépendances et fichiers précis correspondent au payload upstream.              | Ne constitue pas un audit complet ni une reconstruction indépendante.                        |
 | **Non qualifié**        | Aucune preuve suffisante n’a été obtenue pour cette version et ce scénario réel.             | Ne signifie ni réussite ni suppression de la fonction upstream.                              |
 
-La présence d’une fonction dans le code ou la documentation upstream ne signifie pas qu’elle a été testée dans cette adaptation. Un test d’une version antérieure n’est pas reporté comme réussite de l’artefact `0.10.9-win10.2`.
+La présence d’une fonction dans le code ou la documentation upstream ne signifie pas qu’elle a été testée dans cette adaptation. Un test d’une version antérieure n’est pas reporté comme réussite de l’artefact `0.10.9-win10.3`.
 
-## Contrôles du candidat source win10.2
+## Réparation du démarrage : candidat source win10.3
+
+Le défaut a été localisé dans le nettoyage des écouteurs d’une fenêtre déjà détruite : relire `window.webContents` pouvait lever une exception. La correction est préparée séparément sur `codex/nod-windows10-startup-repair`. Le nettoyage réutilise la référence capturée et ignore les appels répétés. Le lot ciblé de transitions et de sécurité propriétaire a réussi quatorze entrées TAP. Deux cas natifs avec de vraies fenêtres BrowserWindow ont reproduit l’échec avant correction puis réussi après correction. Ces fenêtres de test ne constituent pas une ouverture validée du profil normal ni un essai d’installation du paquet final.
+
+Une exécution globale de `settings.test.mjs` sous Windows n’a pas été entièrement verte : 365 entrées TAP, dont 305 réussites, 50 échecs, 9 annulations et 1 test ignoré. Un test relisait lui-même l’objet détruit ; sa référence d’événement a été corrigée et le lot ciblé de transitions et de sécurité propriétaire a ensuite réussi. Ce bilan global précède cette correction du test.
+
+Les autres sorties incluent des contraintes de fixtures sous Windows : création de liens symboliques refusée, OpenSSL ou outils POSIX absents, droits `powercfg` et délais de sous-processus. Six scénarios d’updater Darwin échouaient aussi sur la base `893d114` dans cet environnement (sept entrées TAP avec le parent). Ces résultats ne constituent pas une qualification globale sous Windows ni une qualification de macOS.
+
+## Contrôles historiques du lot de fiabilité win10.2
 
 La branche `codex/nod-windows10-priority-run-status` ajoute la correction décrite dans le [journal des changements](CHANGES.md). Elle reconnaît quatre refus précis du service de connexion pendant une lecture planifiée, conserve leur cause pendant une attente existante et exige un résultat de secours réussi après le dernier refus. La pertinence de ce résultat pour la demande reste un jugement du modèle.
 
@@ -38,7 +46,7 @@ Les entrées TAP incluent leurs groupes parents. Ces nombres ne doivent pas êtr
 
 Le cas lecture 503 puis écriture 502 utilise le vrai runtime, le serveur, PostgreSQL et la construction du message propriétaire ; le dispatch et l’erreur sont synthétiques. Le contrat fournisseur est testé séparément avec un proxy simulé. Le message conserve l’avertissement qu’une action extérieure peut avoir pris effet. Les coûts déjà payés restent comptés ; un ancien worker ne peut pas écraser le nouveau bail ou un arrêt.
 
-Aucun modèle, compte, destinataire ou paiement réel n’a été utilisé. Ce lot n’a pas installé le candidat, exercé son interface installée, ni validé les décisions d’un modèle réel.
+Aucun modèle, compte, destinataire ou paiement réel n’a été utilisé. Ces tests source n’exercent pas l’interface installée ni les décisions d’un modèle réel. Les essais isolés de la révision installée `win10.2` sont distingués en tête de cette page.
 
 ## Preuves historiques de la base win10.1
 
@@ -71,7 +79,7 @@ Une construction intégrale reproductible devra reconstruire les composants requ
 
 ## Installation, fenêtre et runtime de la base win10.1
 
-L’installation silencieuse de la base `win10.1` et ses fichiers ont été vérifiés. Aucun essai d’installation de `win10.2` n’est établi ici. Après redémarrage de Windows, la distribution WSL de Nod et celle de qualification ont exécuté une commande de santé. L’empreinte de référence enregistrée pour le guest normal correspond au runtime 0.10.9 attendu. Cela n’établit pas à lui seul que chaque fichier ou service du profil existant fonctionne.
+L’installation silencieuse de la base `win10.1` et ses fichiers ont été vérifiés. Les essais de `win10.2` sont décrits en tête de cette page ; ils ne qualifient pas un artefact `win10.3`. Après redémarrage de Windows, la distribution WSL de Nod et celle de qualification ont exécuté une commande de santé. L’empreinte de référence enregistrée pour le guest normal correspond au runtime 0.10.9 attendu. Cela n’établit pas à lui seul que chaque fichier ou service du profil existant fonctionne.
 
 Avec un profil synthétique, la fenêtre d’accueil native a été chargée et affichée. Un harnais distinct a validé le runtime livré hors ligne : composants natifs et codemode, PostgreSQL avec lecture, écriture et persistance après relance, WSL et conteneurs, shell, fichiers Unicode, artefacts, isolation, rendu Chromium et API locales. Son nettoyage a réussi. Le navigateur a utilisé une page de test hors ligne ; ni la navigation Internet, ni le contrat complet des outils navigateur ne sont démontrés par cette capture.
 
@@ -81,7 +89,7 @@ Le profil communautaire est séparé par défaut. Les deux éditions partagent l
 
 ## Matrice des familles de fonctions
 
-La matrice conserve les preuves historiques de la base `win10.1` et indique les nouveaux tests source de `win10.2` lorsqu’ils s’appliquent. Elle ne qualifie pas un paquet `win10.2` installé. **Aucun modèle réel, compte OAuth, canal personnel, paiement ou destinataire réel n’a été utilisé dans cette qualification.**
+La matrice conserve les preuves historiques de `win10.1` et les tests source de `win10.2`. La réparation du démarrage `win10.3` est décrite séparément ; aucun paquet `win10.3` installé n’est qualifié ici. **Aucun modèle réel, compte OAuth, canal personnel, paiement ou destinataire réel n’a été utilisé dans cette qualification.**
 
 | Famille                                                | Preuve obtenue                                                                                               | Qualification réelle restante                                                                                                  |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |

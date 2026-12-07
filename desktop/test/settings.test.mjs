@@ -965,7 +965,7 @@ async function runningDesktop(
           height: options.height,
         };
         this.visible = options.show !== false;
-        this.webContents = Object.assign(new EventEmitter(), {
+        const contents = Object.assign(new EventEmitter(), {
           id: windows.length + 1,
           setWindowOpenHandler(handler) {
             this.openWindow = handler;
@@ -978,6 +978,12 @@ async function runningDesktop(
           },
           send: (channel, value) => {
             this.sent.push([channel, value]);
+          },
+        });
+        Object.defineProperty(this, 'webContents', {
+          get() {
+            if (this.destroyed) throw new TypeError('Object has been destroyed');
+            return contents;
           },
         });
         windows.push(this);
@@ -4676,7 +4682,7 @@ test('native settings reject foreign windows, subframes, AI credentials, and web
     await assert.rejects(invoke(channel, setupEvent, value), /This action is unavailable/);
   f.status().runtime = { phase: 'error', needsWsl: true };
   for (const rejected of [
-    { sender: window.webContents, senderFrame: frame },
+    { sender: event.sender, senderFrame: frame },
     { sender: { mainFrame: setup.mainFrame }, senderFrame: setup.mainFrame },
     { sender: setup, senderFrame: { url: setup.mainFrame.url } },
   ])

@@ -6,7 +6,11 @@ L’application conserve la version upstream `0.10.9`. Le suffixe `win10.N` iden
 
 Le candidat source de la branche `codex/nod-windows10-startup-repair` corrige le nettoyage d’une fenêtre de démarrage déjà détruite. L’accès à `window.webContents` pendant ce nettoyage pouvait lever une exception et empêcher l’ouverture normale, même quand le service local répondait.
 
-Le nettoyage réutilise la référence du contenu capturée avant la destruction et devient idempotent. Le lot ciblé de transitions et de sécurité propriétaire a réussi ses quatorze entrées TAP, et deux cas natifs avec de vraies fenêtres BrowserWindow ont réussi. Ces contrôles ne qualifient ni un artefact, ni une installation, ni l’ouverture d’un profil normal de `win10.3`. Les essais isolés de `win10.2` restent des preuves historiques de cette révision.
+Le nettoyage réutilise la référence du contenu capturée avant la destruction et devient idempotent. Le lot ciblé de transitions et de sécurité propriétaire a réussi ses quatorze entrées TAP. Deux cas natifs avec de vraies fenêtres BrowserWindow ont réussi.
+
+Un paquet personnel `win10.3` a ensuite été installé sur un PC Windows 10. Les contrôles ont comparé 18 fichiers installés, le code principal et le runtime. Le chat s’est ouvert avec l’historique préservé. Le runtime local est devenu prêt, avec les conteneurs workspace et navigateur en exécution. L’acceptation manuelle de l’utilisateur reste à obtenir.
+
+La publication prévue porte sur les sources et la documentation. Le paquet personnel configuré pour le lecteur F: reste non publié et ne constitue pas un installateur universel. Les modèles, comptes externes, fonctions audio, coexistence et désinstallation restent non qualifiés. Les sept lots hors ligne et trois contrôles de nettoyage de `win10.2` restent attribués à cette révision.
 
 Une exécution globale de `settings.test.mjs` sous Windows n’a pas été entièrement verte : 365 entrées TAP, dont 305 réussites, 50 échecs, 9 annulations et 1 test ignoré. Un test relisait lui-même l’objet détruit ; sa référence d’événement a été corrigée et le lot ciblé de transitions et de sécurité propriétaire a ensuite réussi. Ce bilan global précède cette correction du test.
 

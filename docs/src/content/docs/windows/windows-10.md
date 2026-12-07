@@ -7,7 +7,9 @@ sidebar:
 
 This community source branch lowers the Windows installer minimum to Windows 10 22H2 (build 19045) on x64. The official n8n Windows installer and PowerShell download script still require Windows 11. Build this branch to get the Windows 10 installer; the public download does not contain this change.
 
-This branch prepares community candidate `0.10.9-win10.3` to fix cleanup of a destroyed startup window. Focused unit and native Electron fixtures pass; no `win10.3` package or installed flow is qualified yet. Earlier isolated runtime checks belong to previous revisions and do not establish that an existing profile opens correctly.
+This branch contains community candidate `0.10.9-win10.3`, which fixes cleanup of a destroyed startup window. Focused unit and native Electron fixtures pass. A personal package was installed on one Windows 10 PC, with 18 installed files compared. Its chat interface opened with preserved history. The local runtime became ready, with workspace and browser containers running.
+
+This publication covers source and documentation. The personal package configured for drive F: is unpublished and is not a universal installer. Manual user acceptance is pending. The full Windows settings suite is not entirely green. Models, connected accounts, audio, coexistence, and uninstall remain unqualified. The seven offline lots and three cleanup checks belong to `win10.2`, not the installed `win10.3` package.
 
 The local assistant still needs WSL 2, hardware virtualization and enough free space for its private computer. Connecting to a server needs only the desktop app. A successful installation alone does not establish that the workspace and browser work on a particular Windows 10 PC.
 

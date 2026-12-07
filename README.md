@@ -2,7 +2,9 @@
 >
 > Community adaptation targeting Windows 10 22H2 x64. Maintained independently of n8n; the upstream project does not support or endorse this edition. See the [Windows 10 installation and build guide](docs/src/content/docs/windows/windows-10.md), the [French feature and architecture reference](docs/reference-fr/00-lire-le-dossier.md), the [changes](docs/windows10-community/CHANGES.md), and the [qualification status](docs/windows10-community/QUALIFICATION.md).
 >
-> The `win10.3` source candidate fixes cleanup of a destroyed startup window; focused unit and native Electron fixtures pass. The full Windows settings suite is not entirely green; its limits are listed in the qualification notes. This revision has not been installed or qualified as a package. Installed `win10.2` passed seven offline lots and three cleanup checks in isolation, while existing-profile launch exposed the failure addressed by `win10.3`. Models, connected accounts, audio, and normal-profile UI acceptance remain unqualified. The upstream presentation follows below.
+> The `win10.3` source candidate fixes cleanup of a destroyed startup window. Focused unit and native Electron fixtures pass. A personal package was installed on one Windows 10 PC, with 18 installed files compared. The chat interface opened with preserved history; the local runtime became ready, with workspace and browser containers running.
+>
+> This publication covers source and documentation. The personal package configured for drive F: is unpublished and is not a universal installer. These observations do not establish compatibility on other PCs or full feature qualification. Manual user acceptance is pending. The full Windows settings suite is not entirely green. Models, connected accounts, audio, coexistence, and uninstall remain unqualified. The seven offline lots and three cleanup checks belong to `win10.2`. See the qualification notes for details. The upstream presentation follows below.
 
 <p align="center">
   <a href="https://nod.n8n.io#gh-dark-mode-only"><img src="docs/src/assets/readme/hero-dark.webp" alt="n8n presents Nod: open source personal agent with its own computer" width="100%" /></a>
